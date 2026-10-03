@@ -1,0 +1,34 @@
+# Data: never versioned (licensing + size). Only the manifest and dictionaries are tracked.
+data/raw/**
+data/interim/**
+data/processed/**
+!data/**/.gitkeep
+!data/MANIFEST.sha256
+!data/dictionaries/**
+
+# Large/generated outputs (figures/tables for the thesis are committed deliberately with -f)
+outputs/figures/**
+outputs/tables/**
+!outputs/**/.gitkeep
+
+# Office / OS
+~$*
+*.tmp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+.env.*
+*.egg-info/
+.pytest_cache/
+
+# Claude Code local overrides
+.claude/settings.local.json
+

@@ -1,0 +1,16 @@
+name: somdisp
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pandas
+  - numpy
+  - openpyxl
+  - pyyaml
+  - statsmodels
+  - scikit-learn
+  - geopandas
+  - matplotlib
+  - seaborn
+  - shap
+  - pytest
+  - pip

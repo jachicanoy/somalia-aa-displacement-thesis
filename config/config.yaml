@@ -1,0 +1,13 @@
+# Pipeline configuration. Changes with methodological weight require an ADR.
+project:
+  name: somdisp
+  seed: 20170101
+
+paths:
+  raw: data/raw
+  interim: data/interim
+  processed: data/processed
+  manifest: data/MANIFEST.sha256
+
+# To be defined as the project advances (each via ADR):
+# spatial_unit, temporal_resolution, target_variable, forecast_horizon, test_set
