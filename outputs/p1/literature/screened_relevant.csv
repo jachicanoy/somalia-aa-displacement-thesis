@@ -1,0 +1,16 @@
+doi,referencia,contenido,relevancia_P1,accion
+10.1016/j.crm.2023.100509,"Thalheimer & Oh 2023, Climate Risk Management",Inventario cualitativo de datos de desplazamiento (Somalia y otros 3),Alta: marco para RQ1; no compara numéricamente instrumentos,citar
+10.1214/24-aoas1959,"2025, Annals of Applied Statistics","Panel bayesiano semanal 2017–2023, conflicto→desplazamiento, 'imperfect data'; pronóstico vs benchmarks",Alta: modela imperfección de datos y usa benchmarks; no compara instrumentos [VERIFICAR fuente y tratamiento de ceros en texto completo],leer completo
+10.1016/j.gloenvcha.2023.102641,"2023, Global Environmental Change",Efectos de clima y conflicto 2016–18 por motivo reportado (PRMN),Media: usa PRMN sin análisis de medición; lenguaje causal,citar como uso de PRMN
+10.1016/j.gloenvcha.2023.102793,"2023, Global Environmental Change",Redes de desplazamiento (PRMN),Media: uso de PRMN,citar
+10.1016/j.jmh.2022.100095,"2022, Journal of Migration and Health",Factores de riesgo 2016–18 distrito-mes,Media: uso de serie de desplazamiento [VERIFICAR fuente],citar
+10.1186/s13031-026-00837-7,"2026, Conflict and Health","NB mixto 2016–2023, nuevos IDP distrito-mes; conflicto, CDI, IPC, precio agua",Alta para tesis (predictores FSNAU); [VERIFICAR fuente del outcome y si discute medición],leer completo
+10.1080/1369183x.2025.2595818,"2026, JEMS",Dinámica IDP y conflicto (flujos),Media: uso de flujos [VERIFICAR fuente],citar
+10.48550/arxiv.2506.22120,"2025, arXiv",Paseos estocásticos sobre red; dice usar 'displacement tracking matrix' con 20.220 movimientos,Media: posible confusión DTM/PRMN [VERIFICAR]; ilustra el problema de nomenclatura de instrumentos,verificar
+10.4337/9781035329939.00026,"2026, Edward Elgar",Panorama de la DTM para movilidad climática,Alta para RQ1 (documentación del instrumento); sin resumen,obtener texto
+10.48550/arxiv.2511.01955,"2025, arXiv","Triangulación de fuentes tradicionales y digitales (Ucrania, Pakistán)","Media: marco de triangulación, no Somalia",citar
+10.1080/17450101.2026.2715649,"2026, Mobilities",Crítica a estadísticas de flow monitoring de OIM en Níger,Media: perspectiva crítica sobre medición DTM,citar en discusión
+10.1080/17450101.2026.2695991,"2026, Mobilities",Clasificación y conteo de movilidad (DTM) en África Occidental,Baja-media: perspectiva STS,opcional
+10.1109/igarss53475.2024.10642237,"2024, IGARSS",Twitter mejora pronósticos de desplazamiento por sequía,"Baja: predictivo, sin medición",opcional
+10.1016/j.isci.2024.110628,"2024, iScience",Descubrimiento causal de desplazamiento por sequía,Baja para P1; relevante para tesis,tesis
+10.1371/journal.pone.0304202,"2024, PLoS ONE",Indicadores de teledetección y desplazamiento en Somalia,Baja para P1; relevante para tesis,tesis

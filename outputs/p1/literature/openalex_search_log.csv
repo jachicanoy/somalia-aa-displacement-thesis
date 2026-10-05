@@ -1,0 +1,6 @@
+query_id,query,run_date,total_hits,retrieved
+Q1_somalia_displacement_data,"(""internal displacement"" OR ""internally displaced"" OR IDP) AND Somalia AND (data OR monitoring OR measurement)",2026-10-05,259,259
+Q2_instrument_names,"""Displacement Tracking Matrix"" OR ""Protection and Return Monitoring Network"" OR PRMN",2026-10-05,134,134
+Q3_comparison_quality,"(""internal displacement"" OR ""internally displaced"" OR ""forced displacement"" OR ""displacement data"") AND (discrepancy OR discrepancies OR concordance OR ""data quality"" OR ""measurement error"" OR undercount OR ""data gaps"" OR triangulation)",2026-10-05,286,286
+Q4_prediction_somalia,"(forecast OR forecasting OR prediction OR predictive OR ""machine learning"") AND (displacement OR displaced) AND Somalia",2026-10-05,124,124
+Q5_displacement_forecasting_general,"(forecasting OR prediction OR predicting OR ""early warning"") AND (""internally displaced"" OR ""internal displacement"" OR ""forced displacement"" OR ""forced migration"")",2026-10-05,1366,1366
