@@ -1,0 +1,5 @@
+model,cover80,max_pit_decile,cover_ok,pit_ok,calibrated
+B0,0.731,0.144,False,True,False
+B1,0.772,0.152,True,False,False
+B2,0.721,0.176,False,False,False
+B3,0.754,0.158,True,False,False

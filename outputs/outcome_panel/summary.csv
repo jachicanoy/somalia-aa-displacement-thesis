@@ -1,0 +1,7 @@
+period,set,districts,cells,share_missing,share_zero
+development,not_S2,24,1728,0.117,0.042
+development,S2,52,3744,0.013,0.071
+sensitivity,not_S2,24,576,0.207,0.078
+sensitivity,S2,52,1248,0.143,0.112
+test_V2,not_S2,24,768,0.191,0.061
+test_V2,S2,52,1664,0.121,0.122

@@ -2,8 +2,9 @@ name: somdisp
 channels: [conda-forge]
 dependencies:
   - python=3.11
-  - pandas
+  - pandas=2.3.3
   - numpy
+  - scipy=1.15.3
   - openpyxl
   - pyyaml
   - statsmodels

@@ -1,0 +1,10 @@
+rule,period,cells,share_zero,share_of_all_cells
+R0_observed_only,development_2018_23,4884,0.0,0.893
+R0_observed_only,sensitivity_2016_17,1342,0.0,0.736
+R0_observed_only,test_2024_26,1833,0.0,0.754
+R1_all_zero,development_2018_23,5472,0.107,1.0
+R1_all_zero,sensitivity_2016_17,1824,0.264,1.0
+R1_all_zero,test_2024_26,2432,0.246,1.0
+R2_exposure_back3,development_2018_23,5222,0.065,0.954
+R2_exposure_back3,sensitivity_2016_17,1527,0.121,0.837
+R2_exposure_back3,test_2024_26,2083,0.12,0.856

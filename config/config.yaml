@@ -9,5 +9,68 @@ paths:
   processed: data/processed
   manifest: data/MANIFEST.sha256
 
-# To be defined as the project advances (each via ADR):
-# spatial_unit, temporal_resolution, target_variable, forecast_horizon, test_set
+# Outcome (ADR-0001, 2026-10-05)
+outcome:
+  source: UNHCR PRMN/PSMN Power BI export
+  file: data/raw/UNHCR_PRMN/powerbi_2026-09/UNHCR-PRMN-Displacement-Dataset.xlsx
+  sheet: GitHub_XLSX_Dataset_PRMN_202609
+  sha256: 3fc549ce90a970e85cdbca387a221e6ff2772278c459f6a8c7217755d3b23cb5
+  district_side: departure        # PreviousDistrict (origin)
+  value: TotalIndividuals
+  temporal_resolution: month      # ADR-0002 (weekly secondary for floods only, aggregated by YrWeek)
+  development_period: [2018-01, 2023-12]
+  out_of_time_test: [2024-01, 2026-08]
+  sensitivity_period: [2016-01, 2017-12]
+  # ADR-0002 (accepted 2026-10-05): zero-vs-missing rule and district set
+  observation_rule:
+    method: detection_exposure       # E[o,t] = sum_d w[o,d] * active_back3[d,t]
+    weights_period: [2018-01, 2023-12]   # frozen; never uses test data
+    arrival_active_window: [-2, 0]       # months t-2..t (past only)
+    exposure_threshold: 0.8              # fixed a priori; empty cell = 0 if E>=0.8, else missing
+    sensitivity_thresholds: [0.6, 0.9]   # reported, not used for selection
+    sensitivity_rules: [observed_only]
+  district_set:
+    primary: S2                          # stable in development: >=80% months with E>=0.8 in 2018-23
+    file: config/district_set_S2.csv
+    n: 52
+    sha256: 93fa7ff2ebe558bf69d5d9afd04582a7592883a8608a4f0829bba258aec2ab4f
+    sensitivity: [S1_all_76_masked, S3_stable_dev_and_test_32]
+
+# ADR-0003 (accepted 2026-10-05): prediction task (thesis predictive core / P2; not P1)
+prediction:
+  origin: start_of_month_t
+  outcome_publication_lag_months: 2        # last usable outcome month = t-2
+  sensitivity_lag_months: 3
+  primary_horizon: 2                       # target month t+1
+  secondary_horizons: [1, 3]
+  exploratory_horizons: [4, 5, 6]
+  target: individuals_by_origin_district_month
+  spike_event:
+    quantile: 0.90                         # per district, 2018-2023, frozen
+    min_observed_months_dev: 48            # else pooled by livelihood zone
+  surge_onset:                             # ADR-0003 amendment 1 (secondary target)
+    factor: 5                              # y > factor x median of the 6 months <= cutoff
+    min_people: 100
+  predictive_distribution:                 # ADR-0003 amendment 1
+    scale: log1p
+    family: student_t                      # df estimated by ML (floor 2.1)
+    scale_model: district + log(recent_volatility_12m)
+  secondary_metrics: [brier_onset, crps_log, twcrps_log_above_p90, cover80, pit, by_regime, by_year]
+  validation:
+    V1_development: {train_start: 2018-01, origins: [2020-01, 2023-12], scheme: rolling_origin_expanding}
+    V2_out_of_time: {origins: [2024-01, 2026-08], role: confirmatory_primary}
+    V3_prospective: {start: 2026-09, min_months: 12, role: preregistered_replication}
+  baselines: [B0_persistence, B1_district_seasonal_mean, B2_district_mean, B3_negbin_outcome_lags_seasonality]
+  primary_metrics: [mae_log1p_skill, brier_skill_spike]   # hierarchical, in this order
+  comparators:                             # ADR-0003 amendment 3: strongest reference per metric in V1, frozen
+    mae_log1p_skill: B3
+    brier_skill_spike: B2
+  baselines_frozen:
+    date: 2026-10-05
+    outputs: outputs/baselines_v1/
+    v1_summary_lag2_sha256: 71b4ffa30906a9cd70ff8ce7afcc65128d577370ccea7e0d43a8d8136d5f480b
+    v1_predictions_lag2_sha256: 2d20f33264be33eca9597bf959387be343e46838093345e94a92f02f60729bb4
+  uncertainty: block_bootstrap_districts_and_months
+  requires_predictive_distribution: true
+
+# To be defined (each via ADR): model ladder (ADR-0004)
