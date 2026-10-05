@@ -1,0 +1,125 @@
+# ADR-0004 — Escalera de modelos, predictores y su disponibilidad temporal
+
+**Estado:** Aceptada por el doctorando (2026-10-05). Pendiente del visto bueno de la dirección de tesis.
+**Alcance:** núcleo predictivo de la tesis y P2. No aplica a P1.
+**Depende de:** ADR-0001 (variable respuesta), ADR-0002 (regla de cero y distritos S2) y ADR-0003 (tarea, validación,
+métricas, comparadores y referencias congeladas).
+
+> Se decide **antes de construir cualquier predictor**. Ninguna variable explicativa se ha relacionado todavía con
+> la variable respuesta (`06_PREREGISTRATION.md` §0).
+
+## Contexto
+
+- **Datos:** 52 distritos × 72 meses de desarrollo, unas 3.700 celdas, con fuerte dependencia temporal y espacial.
+  Los picos se concentran en pocos episodios comunes (2018, 2020–2022). La muestra efectiva para aprender los picos
+  es pequeña.
+- **Listón (referencias congeladas):** la media del distrito (B2) y el modelo lineal con historial (B3). Ninguna
+  anticipa picos; su decil PIT superior está entre 0,14 y 0,18.
+- **Pregunta científica:** ¿la información de clima, conflicto y vulnerabilidad disponible en el origen mejora la
+  predicción respecto a esas referencias? ¿Qué familia aporta?
+- **Estado de los datos de predictores:**
+  - Los CSV de CHIRPS en disco no son utilizables: umbrales calculados con 1995–2025 (look-ahead) y nivel admin1
+    (auditoría, Paso 06).
+  - ACLED está en disco, pero es una sola versión revisada (mediana de modificación: 1.199 días tras el evento)
+    y termina el 2026-04-24.
+  - FSNAU y SWALIM, pendientes de tu consulta interna en FAO.
+
+## Decisión
+
+### 1. Familias de predictores e inventario de disponibilidad
+
+| Familia | Variable (distrito-mes) | Fuente | Latencia supuesta en el origen | Versiones archivadas | Riesgo | Estado |
+|---|---|---|---|---|---|---|
+| **F1 Clima observado** | Lluvia acumulada 1, 3 y 6 meses; anomalía estandarizada (SPI-1/3/6); días secos consecutivos | CHIRPS v2 mensual 0,05°, agregada a distrito (COD-AB) | Hasta t−1 (CHIRPS final ~3 semanas; preliminar en días) | El producto final se revisa poco; se usa el final | Bajo, si la climatología es previa | Por descargar |
+| F1 | NDVI o anomalía de vegetación | MODIS/eVIIRS (USGS/FEWS NET) | Hasta t−1 | Sí | Bajo | Opcional |
+| **F2 Clima pronosticado** | Probabilidad de terciles de lluvia de la temporada siguiente; índices ENSO e IOD | ICPAC/IRI (pronóstico archivado); NOAA CPC (ONI), BoM/NOAA (DMI) | Publicado antes de t | IRI sí; ICPAC [VERIFICAR] | Medio: hay que usar el pronóstico **emitido**, no el observado | Por evaluar |
+| **F3 Conflicto** | Eventos y víctimas mortales por tipo (batallas, violencia contra civiles, explosiones), 1–3 meses; en el distrito y en distritos vecinos | ACLED | Hasta t−1, pero sin versión en tiempo real | No (una sola versión) | **Alto:** su contribución se reporta como cota optimista | En disco (hasta 2026-04) |
+| **F4 Vulnerabilidad y seguridad alimentaria** | Fase IPC (proyectada y actual), precios de cereales, términos de intercambio, precio del agua, admisiones por desnutrición | IPC (HDX), FSNAU EW-EA, WFP VAM | Según la fecha de publicación de cada ronda | IPC sí (por análisis); FSNAU [VERIFICAR] | Medio: usar la fecha de **publicación**, no la de referencia | IPC disponible; FSNAU pendiente |
+| F4 (estática) | Medio de vida dominante, población (WorldPop), distancia a centros urbanos | FSNAU, WorldPop | Estática | — | Bajo | Por descargar |
+| **F5 Hidrología** (solo exploratoria) | Nivel de los ríos Juba y Shabelle respecto a los umbrales de AA | SWALIM | Días | [VERIFICAR] | Medio | Pendiente de SWALIM |
+
+**Reglas comunes:**
+
+1. **Corte de información.** Cada variable entra con el último dato **publicado** antes del origen, no con el último
+   dato **de referencia**.
+2. **Climatologías y umbrales solo con datos anteriores al desarrollo.** Para la lluvia se usa **1981–2017**: así
+   ningún dato de 2018–2026 entra en la normalización. El resto de normalizaciones se calcula en cada origen solo
+   con el pasado.
+3. **Lista cerrada de transformaciones**, fijada aquí: medias o sumas en ventanas de 1, 3 y 6 meses; anomalías
+   estandarizadas; valor del distrito y promedio de sus vecinos (contigüidad COD-AB). No se añaden otras
+   transformaciones después de ver resultados.
+4. **ACLED:** como no hay versión en tiempo real, todo modelo con F3 se compara con su versión sin F3. La diferencia
+   se interpreta como cota superior del aporte del conflicto.
+5. **Activaciones de AA** (oct-2023, abr-2024, oct-2024 y otras que se documenten): solo como anotación en V2, nunca
+   como predictor.
+
+### 2. Escalera de modelos
+
+Todos los modelos usan **la misma capa de distribución** que las referencias (enmiendas 1 y 2 del ADR-0003): t de
+Student sobre log1p(y), con escala por distrito y volatilidad, ajustada con residuos fuera de muestra. Así, cualquier
+mejora frente a B2 o B3 viene de la información del predictor y no de una mejor calibración.
+
+| Nivel | Modelo | Por qué |
+|---|---|---|
+| **M1** | Lineal sobre log1p(y): estructura de B3 + familias F1–F4 | Interpretable, pocos parámetros; prueba directa del aporte de cada familia |
+| **M2** | Jerárquico (pooling parcial): pendientes de clima y conflicto que varían por zona de medio de vida, con previa reguladora | Permite que la sequía pese distinto en zonas pastorales que en ribereñas, sin sobreajustar por distrito |
+| **M3** | Gradient boosting (LightGBM) sobre log1p(y), con la capa de escala común | Captura no linealidades e interacciones (sequía × conflicto) que sugiere la literatura sobre Somalia |
+
+**Descartados como modelo principal:** deep learning, redes espacio-temporales y modelos de regímenes latentes. Con
+unas 3.700 celdas dependientes y pocos episodios grandes no hay justificación (instrucciones del proyecto §4.3), y
+absorberían lo que la tesis quiere atribuir a los predictores.
+
+### 3. Selección en V1 y confirmación en V2
+
+- **Ajuste de hiperparámetros:** solo dentro de V1, con origen móvil. Rejilla pequeña fijada de antemano: M2 con 2
+  previas; M3 con 12 combinaciones como máximo de profundidad, tasa de aprendizaje y hojas mínimas.
+- **Una sola especificación confirmatoria:** el modelo y el conjunto de familias con mejor métrica 1 en V1 (habilidad
+  MAE-log frente a B3). Solo ese se evalúa como confirmatorio en V2, con la prueba jerárquica del ADR-0003. Evita
+  comparaciones múltiples.
+- **Ablación por familias** (sin F1, sin F2, sin F3, sin F4) y los demás niveles de la escalera: en V1 y en V2, como
+  análisis secundario y descriptivo.
+- **Interpretación:** la importancia de variables (SHAP en M3, coeficientes en M1 y M2) es importancia predictiva, no
+  causalidad (instrucciones §13).
+
+### 4. Secuencia de trabajo
+
+1. Límites COD-AB admin2 de OCHA y tabla de equivalencias con las 76 claves del PRMN (también cierra el pendiente del
+   ADR-0002).
+2. CHIRPS mensual 1981–2026 agregado a distrito, con climatología 1981–2017 y SPI.
+3. Variables de ACLED por distrito y mes, por tipo de evento, con vecinos.
+4. IPC por distrito con fechas de publicación; índices ENSO e IOD.
+5. FSNAU y SWALIM, cuando tengas respuesta de FAO.
+6. Congelar el pre-registro (`status: FROZEN` y etiqueta git) **antes** de ajustar M1–M3 en V1.
+
+## Consecuencias
+
+- **El pre-registro se congela antes de ajustar modelos.** Las variables pueden construirse antes, pero no se
+  relacionan con la variable respuesta hasta la congelación.
+- **Si FSNAU no llega**, F4 queda reducida a IPC y precios WFP. Se declara como limitación, sin retrasar el resto.
+- **Resultado nulo:** si ningún modelo supera a B2 y B3 en V2, ese es el resultado. Se reporta junto con la ablación
+  y el análisis por régimen (inicios de pico frente a meses normales).
+
+## Pendiente de verificar
+
+- [ ] Disponibilidad de pronósticos estacionales ICPAC archivados con fecha de emisión.
+- [ ] Fechas de publicación históricas de IPC y FSNAU.
+- [ ] Si ACLED ofrece versiones históricas a usuarios académicos (permitiría medir el sesgo de revisión).
+- [ ] Fuente oficial de zonas de medios de vida (FSNAU) para M2.
+
+## Nota de implementación 1 (2026-10-05)
+
+- **Geometría.** OCHA COD-AB admin2 v03 (válida desde 2025-01-08; CC BY-IGO; `data/raw/COD_AB/`). Las 91 unidades
+  pasan a las **76 claves del PRMN**: los 18 subdistritos de Banadir se disuelven en `banadir`. Badhan y Dhahar no
+  tienen polígono propio en COD-AB y heredan el clima y el conflicto del distrito que contiene su localidad
+  (coordenadas aproximadas: Badhan → Ceerigaabo, Dhahar → Laasqoray). **[VERIFICAR coordenadas y distritos padre]**
+- **CHIRPS.** v2.0 mensual de África, 1981-01 → 2026-08, promedio de píxeles por distrito
+  (`scripts/predictors/build_chirps_district.py` → `data/interim/predictors/chirps_district_month.csv`, sha256
+  13cd8bb4…b372; de 10 a 865 píxeles por distrito).
+- **Corrección de latencia.** La fecha de publicación de los archivos finales recientes es de **9 a 26 días después
+  de fin de mes**. En el origen (primer día del mes t), el mes t−1 aún no está publicado, así que **CHIRPS entra
+  hasta t−2**, no hasta t−1 como decía la tabla. Además, 396 de 548 archivos fueron reprocesados más de un año
+  después: los valores históricos son la versión actual, no la que existía en tiempo real (revisión menor; se
+  declara).
+- **ACLED.** `scripts/predictors/build_acled_district.py` → `acled_district_month.csv`, 2015-01 → 2026-03 (abril
+  de 2026 está incompleto y se excluye). Ceros explícitos para todos los distritos (cobertura nacional). **ACLED no
+  cubre V2 desde 2026-04 ni V3:** hace falta una nueva extracción antes de evaluar.

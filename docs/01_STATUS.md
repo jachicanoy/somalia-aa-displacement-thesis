@@ -89,3 +89,10 @@
   B2 supera a B3 en Brier y CRPS; empate en MAE-log. **Pendiente:** elegir el comparador de V2 antes del ADR-0004.
 - 2026-10-05: ADR-0003 enmienda 3: comparadores fijados (MAE-log → B3; Brier del pico → B2). **Referencias B0–B3
   congeladas.** Siguiente: ADR-0004 (escalera de modelos e inventario de predictores con disponibilidad temporal).
+- 2026-10-05: ADR-0004 en borrador (`docs/decisions/ADR-0004-modelos-predictores.md`): familias F1–F5 con
+  disponibilidad temporal, climatología CHIRPS 1981–2017, escalera M1 lineal → M2 jerárquico → M3 LightGBM con la
+  capa de escala común, una sola especificación confirmatoria elegida en V1. Pendiente de decisión del doctorando.
+- 2026-10-05: **ADR-0004 aceptado** por el doctorando. Inicio de la construcción de predictores (COD-AB, CHIRPS).
+- 2026-10-05: predictores F1 y F3 construidos (sin relacionarlos con la variable respuesta): COD-AB → 76 claves
+  PRMN; CHIRPS 1981–2026 por distrito (latencia medida de 9–26 días → entra hasta t−2); ACLED 2015–2026-03 por
+  distrito y tipo. Pendiente de verificar los distritos padre de Badhan y Dhahar.
