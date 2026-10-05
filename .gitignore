@@ -32,3 +32,18 @@ venv/
 # Claude Code local overrides
 .claude/settings.local.json
 
+
+# Pre-restart material (derived data inside; never versioned)
+legacy/**
+!legacy/README.md
+
+# Exploration outputs: derived tables stay local; figures may be committed
+outputs/exploration/*.csv
+outputs/exploration/*.txt
+
+# Internal / draft partner documents (FAO, WFP, SoDMA) - local reference only
+docs/referencias_aa/**
+
+# Baseline predictions (regenerable; sha256 recorded in config/config.yaml)
+outputs/baselines_v1/v1_predictions_*.csv
+outputs/baselines_v1/*.log
