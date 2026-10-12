@@ -74,3 +74,25 @@ Completar URL de descarga, fecha de acceso, versión y licencia antes de cualqui
 - ~4 M de desplazados internos a dic-2023; 2 M de nuevos desplazamientos por desastres en 2023 (IDMC).
 - 216 M de desplazados internos climáticos a 2050 (Groundswell).
 - Más de 12 sequías severas entre 1990 y 2020.
+
+## A2. Verificación del 2026-10-12 (Crossref y fuente original; J. A. Achicanoy)
+
+Todas las referencias citadas en `thesis/chapters/00_documento_base_v2026-10b.md` están **VERIFICADAS** (DOI resuelto en
+Crossref o URL oficial consultada el 2026-10-12; registros en `docs/referencias_verificacion/`). Correcciones
+respecto a la versión v2026-10:
+
+| Clave antigua | Problema | Corrección |
+|---|---|---|
+| abdi2025 | Autoría errónea | Adan, M. Y. (2025). No se cita en v2026-10b (el contenido atribuido no se verificó) |
+| dirie2024 | El DOI 10.1016/j.gloenvcha.2023.102790 corresponde a otro artículo (Abu et al.) | Oh, W. S., Muneepeerakul, R., Rubenstein, D. y Levin, S. (2024). GEC 84, 102793 |
+| garip2025 | Falta coautor y páginas | Garip, F. y Reed, C. A. (2025). PDR 51(1), 449–489 |
+| niva2021 | Año y volumen erróneos | Niva et al. (2023). Nature Human Behaviour 7(11), 2023–2037. No se cita en v2026-10b |
+| simini2025 | Autoría y número erróneos; uso contrario a su contenido | Cabanas-Tirapu et al. (2025). Nat. Commun. 16, 1336. Se cita por lo que dice: modelos simples describen bien la movilidad |
+| mohamed2025 | Periodo y resultado mal resumidos | 1990–2020; la lluvia favorable reduce presiones migratorias; la temperatura no es significativa |
+| momeni2024 | Faltaban coautores | Momeni, Bircan, King y Santos (2024) |
+| kyriazi2018, pham2023, malekzadeh2025, pulitzer2020 | Sin fuente verificable o no académica | Eliminadas |
+| Cifras inundaciones 2023 | 2,4 M afectados / ~1 M desplazados / 36 distritos sin fuente primaria | 2,48 M afectados y 1,2 M desplazados (SoDMA vía OCHA, 24-dic-2023) |
+| Groundswell | Sin fuente | Clement et al. (2021), hdl 10986/36248; Rigaud et al. (2018), hdl 10986/29461 |
+
+No verificables por bloqueo de acceso automático (403) y retiradas del texto: International Crisis Group (2025),
+UNHCR (2024) *No Escape*, IOM (2019, 2020, 2023), NRC/DRC (2021).

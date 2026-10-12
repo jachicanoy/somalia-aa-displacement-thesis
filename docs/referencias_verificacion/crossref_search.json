@@ -1,0 +1,788 @@
+{
+ "black2011": [
+  {
+   "doi": "10.1038/478477a",
+   "title": "Migration as adaptation",
+   "year": 2011,
+   "authors": [
+    "Black, Richard",
+    "Bennett, Stephen R. G.",
+    "Thomas, Sandy M.",
+    "Beddington, John R."
+   ],
+   "journal": "Nature",
+   "volume": "478",
+   "issue": "7370",
+   "page": "447-449"
+  },
+  {
+   "doi": "10.1038/471448d",
+   "title": "Intolerance: UK chief scientist responds",
+   "year": 2011,
+   "authors": [
+    "Beddington, John"
+   ],
+   "journal": "Nature",
+   "volume": "471",
+   "issue": "7339",
+   "page": "448-448"
+  }
+ ],
+ "lee1966": [
+  {
+   "doi": "10.2307/2060063",
+   "title": "A theory of migration",
+   "year": 1966,
+   "authors": [
+    "Lee, Everett S."
+   ],
+   "journal": "Demography",
+   "volume": "3",
+   "issue": "1",
+   "page": "47-57"
+  },
+  {
+   "doi": "10.2307/2060167",
+   "title": "Cohort migration",
+   "year": 1966,
+   "authors": [
+    "Taeuber, Karl E."
+   ],
+   "journal": "Demography",
+   "volume": "3",
+   "issue": "2",
+   "page": "416-422"
+  }
+ ],
+ "massey1993": [
+  {
+   "doi": "10.2307/2938462",
+   "title": "Theories of International Migration: A Review and Appraisal",
+   "year": 1993,
+   "authors": [
+    "Massey, Douglas S.",
+    "Arango, Joaquin",
+    "Hugo, Graeme",
+    "Kouaouci, Ali",
+    "Pellegrino, Adela",
+    "Taylor, J. Edward"
+   ],
+   "journal": "Population and Development Review",
+   "volume": "19",
+   "issue": "3",
+   "page": "431"
+  },
+  {
+   "doi": "10.1111/1468-2435.00204",
+   "title": "Return Migration by German Guestworkers: Neoclassical versus New Economic Theories",
+   "year": 2002,
+   "authors": [
+    "Constant, Amelie",
+    "Massey, Douglas S."
+   ],
+   "journal": "International Migration",
+   "volume": "40",
+   "issue": "4",
+   "page": "5-38"
+  }
+ ],
+ "findley1994": [
+  {
+   "doi": "10.2307/2546820",
+   "title": "Does Drought Increase Migration? A Study of Migration from Rural Mali during the 1983-1985 Drought",
+   "year": 1994,
+   "authors": [
+    "Findley, Sally E."
+   ],
+   "journal": "International Migration Review",
+   "volume": "28",
+   "issue": "3",
+   "page": "539"
+  },
+  {
+   "doi": "10.1177/019791839402800306",
+   "title": "Does Drought Increase Migration? A Study of Migration from Rural Mali during the 1983–1985 Drought",
+   "year": 1994,
+   "authors": [
+    "Findley, Sally E."
+   ],
+   "journal": "International Migration Review",
+   "volume": "28",
+   "issue": "3",
+   "page": "539-553"
+  }
+ ],
+ "niva2021": [
+  {
+   "doi": "10.1038/s41562-023-01689-4",
+   "title": "World’s human migration patterns in 2000–2019 unveiled by high-resolution data",
+   "year": 2023,
+   "authors": [
+    "Niva, Venla",
+    "Horton, Alexander",
+    "Virkki, Vili",
+    "Heino, Matias",
+    "Kosonen, Maria",
+    "Kallio, Marko",
+    "Kinnunen, Pekka",
+    "Abel, Guy J."
+   ],
+   "journal": "Nature Human Behaviour",
+   "volume": "7",
+   "issue": "11",
+   "page": "2023-2037"
+  },
+  {
+   "doi": "10.21203/rs.3.rs-1827424/v1",
+   "title": "World's human migration patterns in 2000-2019 unveiled by high-resolution data",
+   "year": 2022,
+   "authors": [
+    "Niva, Venla",
+    "Horton, Alexander",
+    "Heino, Matias",
+    "Kosonen, Maria",
+    "Kallio, Marko",
+    "Kinnunen, Pekka",
+    "Muttarak, Raya",
+    "Taka, Maija"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "funk2015": [
+  {
+   "doi": "10.1038/sdata.2015.66",
+   "title": "The climate hazards infrared precipitation with stations—a new environmental record for monitoring extremes",
+   "year": 2015,
+   "authors": [
+    "Funk, Chris",
+    "Peterson, Pete",
+    "Landsfeld, Martin",
+    "Pedreros, Diego",
+    "Verdin, James",
+    "Shukla, Shraddhanand",
+    "Husak, Gregory",
+    "Rowland, James"
+   ],
+   "journal": "Scientific Data",
+   "volume": "2",
+   "issue": "1",
+   "page": "150066"
+  },
+  {
+   "doi": "10.1016/j.nhres.2024.12.002",
+   "title": "Drought monitoring using the Climate Hazards InfraRed Precipitation with Stations (CHIRPS) in Ethiopia",
+   "year": 2025,
+   "authors": [
+    "Tikuye, Birhan Getachew",
+    "Ray, Ram L.",
+    "Manjunatha, Busnur",
+    "Tefera, Gebrekidan Worku",
+    "Gurau, Sanjita"
+   ],
+   "journal": "Natural Hazards Research",
+   "volume": "5",
+   "issue": "2",
+   "page": "348-362"
+  }
+ ],
+ "raleigh2010": [
+  {
+   "doi": "10.1177/0022343310378914",
+   "title": "Introducing ACLED: An Armed Conflict Location and Event Dataset",
+   "year": 2010,
+   "authors": [
+    "Raleigh, Clionadh",
+    "Linke, Andrew",
+    "Hegre, Håvard",
+    "Karlsen, Joakim"
+   ],
+   "journal": "Journal of Peace Research",
+   "volume": "47",
+   "issue": "5",
+   "page": "651-660"
+  },
+  {
+   "doi": "10.37944/jams.v6i3.230",
+   "title": "Spatiotemporal analysis of drone operations using armed conflict location and event data (ACLED): Focusing on the Russia-Ukraine war",
+   "year": 2023,
+   "authors": [
+    "Kim, Hyungsuk",
+    "Cho, Jaehee"
+   ],
+   "journal": "Journal of Advances in Military Studies",
+   "volume": "6",
+   "issue": "3",
+   "page": "55-81"
+  }
+ ],
+ "munoz2021": [
+  {
+   "doi": "10.5194/essd-2021-82",
+   "title": "ERA5-Land: A state-of-the-art global reanalysis dataset for land applications",
+   "year": 2021,
+   "authors": [
+    "Muñoz-Sabater, Joaquín",
+    "Dutra, Emanuel",
+    "Agustí-Panareda, Anna",
+    "Albergel, Clément",
+    "Arduini, Gabriele",
+    "Balsamo, Gianpaolo",
+    "Boussetta, Souhail",
+    "Choulga, Margarita"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.5194/essd-2021-82-supplement",
+   "title": "Supplementary material to \"ERA5-Land: A state-of-the-art global reanalysis dataset for land applications\"",
+   "year": 2021,
+   "authors": [
+    "Muñoz-Sabater, Joaquín",
+    "Dutra, Emanuel",
+    "Agustí-Panareda, Anna",
+    "Albergel, Clément",
+    "Arduini, Gabriele",
+    "Balsamo, Gianpaolo",
+    "Boussetta, Souhail",
+    "Choulga, Margarita"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "lin1989": [
+  {
+   "doi": "10.2307/2532051",
+   "title": "A Concordance Correlation Coefficient to Evaluate Reproducibility",
+   "year": 1989,
+   "authors": [
+    "Lin, Lawrence I-Kuei"
+   ],
+   "journal": "Biometrics",
+   "volume": "45",
+   "issue": "1",
+   "page": "255"
+  },
+  {
+   "doi": "10.2307/2533516",
+   "title": "A Note On \"A Concordance Correlation Coefficient to Evaluate Reproducibility\"",
+   "year": 1997,
+   "authors": [
+    "Nickerson, Carol A. E."
+   ],
+   "journal": "Biometrics",
+   "volume": "53",
+   "issue": "4",
+   "page": "1503"
+  }
+ ],
+ "bland1986": [
+  {
+   "doi": "10.1016/s0140-6736(86)90837-8",
+   "title": "STATISTICAL METHODS FOR ASSESSING AGREEMENT BETWEEN TWO METHODS OF CLINICAL MEASUREMENT",
+   "year": 1986,
+   "authors": [
+    "Martin Bland, J.",
+    "Altman, DouglasG."
+   ],
+   "journal": "The Lancet",
+   "volume": "327",
+   "issue": "8476",
+   "page": "307-310"
+  },
+  {
+   "doi": "10.1016/j.ijnurstu.2009.10.001",
+   "title": "Statistical methods for assessing agreement between two methods of clinical measurement",
+   "year": 2010,
+   "authors": [
+    "Bland, J. Martin",
+    "Altman, Douglas G."
+   ],
+   "journal": "International Journal of Nursing Studies",
+   "volume": "47",
+   "issue": "8",
+   "page": "931-936"
+  }
+ ],
+ "gneiting2007": [
+  {
+   "doi": "10.21236/ada454828",
+   "title": "Strictly Proper Scoring Rules, Prediction, and Estimation",
+   "year": 2005,
+   "authors": [
+    "Gneiting, Tilmann",
+    "Raftery, Adrian E."
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.21236/ada459827",
+   "title": "Strictly Proper Scoring Rules, Prediction and Estimation",
+   "year": 2004,
+   "authors": [
+    "Gneiting, Tilmann",
+    "Raftery, Adrian E."
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "gneiting2007b": [
+  {
+   "doi": "10.21236/ada454827",
+   "title": "Probabilistic Forecasts, Calibration and Sharpness",
+   "year": 2005,
+   "authors": [
+    "Gneiting, Tilmann",
+    "Balabdaoui, Fadoua",
+    "Raftery, Adrian E."
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.1111/j.1467-9868.2007.00587.x",
+   "title": "Probabilistic Forecasts, Calibration and Sharpness",
+   "year": 2007,
+   "authors": [
+    "Gneiting, Tilmann",
+    "Balabdaoui, Fadoua",
+    "Raftery, Adrian E."
+   ],
+   "journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+   "volume": "69",
+   "issue": "2",
+   "page": "243-268"
+  }
+ ],
+ "roberts2017": [
+  {
+   "doi": "10.1111/ecog.02881",
+   "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+   "year": 2017,
+   "authors": [
+    "Roberts, David R.",
+    "Bahn, Volker",
+    "Ciuti, Simone",
+    "Boyce, Mark S.",
+    "Elith, Jane",
+    "Guillera‐Arroita, Gurutzeta",
+    "Hauenstein, Severin",
+    "Lahoz‐Monfort, José J."
+   ],
+   "journal": "Ecography",
+   "volume": "40",
+   "issue": "8",
+   "page": "913-929"
+  },
+  {
+   "doi": "10.1201/9780429088933-7",
+   "title": "Bayesian Models for Spatial Data I: Non-Hierarchical and Exchangeable Hierarchical Models",
+   "year": 2020,
+   "authors": [
+    "Haining, Robert",
+    "Li, Guangquan"
+   ],
+   "journal": "Modelling Spatial and Spatial-Temporal Data",
+   "volume": null,
+   "issue": null,
+   "page": "213-232"
+  }
+ ],
+ "tashman2000": [
+  {
+   "doi": "10.1016/s0169-2070(00)00065-0",
+   "title": "Out-of-sample tests of forecasting accuracy: an analysis and review",
+   "year": 2000,
+   "authors": [
+    "Tashman, Leonard J."
+   ],
+   "journal": "International Journal of Forecasting",
+   "volume": "16",
+   "issue": "4",
+   "page": "437-450"
+  },
+  {
+   "doi": "10.1016/j.ijforecast.2021.05.006",
+   "title": "In-sample tests of predictability are superior to pseudo-out-of-sample tests, even when data mining",
+   "year": 2022,
+   "authors": [
+    "Hunt, Ian"
+   ],
+   "journal": "International Journal of Forecasting",
+   "volume": "38",
+   "issue": "3",
+   "page": "872-877"
+  }
+ ],
+ "cohen1960": [
+  {
+   "doi": "10.1177/001316446002000104",
+   "title": "A Coefficient of Agreement for Nominal Scales",
+   "year": 1960,
+   "authors": [
+    "Cohen, Jacob"
+   ],
+   "journal": "Educational and Psychological Measurement",
+   "volume": "20",
+   "issue": "1",
+   "page": "37-46"
+  },
+  {
+   "doi": "10.1177/0013164491511008",
+   "title": "A Coefficient of Agreement for Nominal Scales: An Asymmetric Version of Kappa",
+   "year": 1991,
+   "authors": [
+    "Kvalseth, Tarald O."
+   ],
+   "journal": "Educational and Psychological Measurement",
+   "volume": "51",
+   "issue": "1",
+   "page": "95-101"
+  }
+ ],
+ "lundberg2017": [
+  {
+   "doi": "10.1021/acs.jcim.1c01467.s001",
+   "title": "Unified Deep Learning Model for Multitask Reaction Predictions with Explanation",
+   "year": null,
+   "authors": [],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.32920/22734407",
+   "title": "Interpreting Uncertainty in Model Predictions for Covid-19 Diagnosis",
+   "year": 2023,
+   "authors": [
+    "Murugamoorthy, Gayathiri",
+    "Khan, Naimul"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "ke2017": [
+  {
+   "doi": "10.1007/s11053-023-10249-6",
+   "title": "A Novel Scheme for Mapping of MVT-Type Pb–Zn Prospectivity: LightGBM, a Highly Efficient Gradient Boosting Decision Tree Machine Learning Algorithm",
+   "year": 2023,
+   "authors": [
+    "Hajihosseinlou, Mahsa",
+    "Maghsoudi, Abbas",
+    "Ghezelbash, Reza"
+   ],
+   "journal": "Natural Resources Research",
+   "volume": "32",
+   "issue": "6",
+   "page": "2417-2438"
+  },
+  {
+   "doi": "10.1109/spw63631.2024.00015",
+   "title": "NodeGuard: A Highly Efficient Two-Party Computation Framework for Training Large-Scale Gradient Boosting Decision Tree",
+   "year": 2024,
+   "authors": [
+    "Dai, Tianxiang",
+    "Jiang, Yufan",
+    "Li, Yong",
+    "Mei, Fei"
+   ],
+   "journal": "2024 IEEE Security and Privacy Workshops (SPW)",
+   "volume": null,
+   "issue": null,
+   "page": "95-103"
+  }
+ ],
+ "brier1950": [
+  {
+   "doi": "10.1175/1520-0493(1950)078<0001:vofeit>2.0.co;2",
+   "title": "VERIFICATION OF FORECASTS EXPRESSED IN TERMS OF PROBABILITY",
+   "year": 1950,
+   "authors": [
+    "BRIER, GLENN W."
+   ],
+   "journal": "Monthly Weather Review",
+   "volume": "78",
+   "issue": "1",
+   "page": "1-3"
+  },
+  {
+   "doi": "10.1007/978-1-940033-70-9_68",
+   "title": "Verification of Weather Forecasts",
+   "year": 1951,
+   "authors": [
+    "Brier, Glenn W.",
+    "Allen, Roger A."
+   ],
+   "journal": "Compendium of Meteorology",
+   "volume": null,
+   "issue": null,
+   "page": "841-848"
+  }
+ ],
+ "hersbach2020": [
+  {
+   "doi": "10.5194/essd-2020-28",
+   "title": "WFDE5: bias adjusted ERA5 reanalysis data for impact studies",
+   "year": 2020,
+   "authors": [
+    "Cucchi, Marco",
+    "Weedon, Graham P.",
+    "Amici, Alessandro",
+    "Bellouin, Nicolas",
+    "Lange, Stefan",
+    "Schmied, Hannes Müller",
+    "Hersbach, Hans",
+    "Buontempo, Carlo"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.5194/egusphere-egu2020-10375",
+   "title": "The ERA5 Global Reanalysis: achieving a detailed record of the climate and weather for the past 70 years.",
+   "year": 2020,
+   "authors": [
+    "Hersbach, Hans",
+    "Bell, Bill",
+    "Berrisford, Paul",
+    "Dahlgren, Per",
+    "Horányi, András",
+    "Muñoz-Sabater, Joaquı́n",
+    "Nicolas, Julien",
+    "Radu, Raluca"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "bergmeir2012": [
+  {
+   "doi": "10.1016/j.ins.2011.12.028",
+   "title": "On the use of cross-validation for time series predictor evaluation",
+   "year": 2012,
+   "authors": [
+    "Bergmeir, Christoph",
+    "Benítez, José M."
+   ],
+   "journal": "Information Sciences",
+   "volume": "191",
+   "issue": null,
+   "page": "192-213"
+  },
+  {
+   "doi": "10.1109/isda.2011.6121763",
+   "title": "Forecaster performance evaluation with cross-validation and variants",
+   "year": 2011,
+   "authors": [
+    "Bergmeir, Christoph",
+    "Benitez, Jose M."
+   ],
+   "journal": "2011 11th International Conference on Intelligent Systems Design and Applications",
+   "volume": null,
+   "issue": null,
+   "page": "849-854"
+  }
+ ],
+ "mckee1993": [
+  {
+   "doi": "10.7717/peerj.14908/table-3",
+   "title": "Table 3: Relationship between drought and parasite prevalence or complexity of infection (COI) as indicated by models incorporating different time scales and drought measures.",
+   "year": null,
+   "authors": [],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.5194/hess-2017-207",
+   "title": "Precipitation extremes on multiple time scales – Bartlett–Lewis Rectangular Pulse Model and Intensity–Duration–Frequency curves",
+   "year": 2017,
+   "authors": [
+    "Ritschel, Christoph",
+    "Rust, Henning W.",
+    "Ulbrich, Uwe"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "nosek2018": [
+  {
+   "doi": "10.1073/pnas.1708274114",
+   "title": "The preregistration revolution",
+   "year": 2018,
+   "authors": [
+    "Nosek, Brian A.",
+    "Ebersole, Charles R.",
+    "DeHaven, Alexander C.",
+    "Mellor, David T."
+   ],
+   "journal": "Proceedings of the National Academy of Sciences",
+   "volume": "115",
+   "issue": "11",
+   "page": "2600-2606"
+  },
+  {
+   "doi": "10.31219/osf.io/2dxu5",
+   "title": "The Preregistration Revolution",
+   "year": 2017,
+   "authors": [
+    "Nosek, Brian A.",
+    "Ebersole, Charles R.",
+    "DeHaven, Alexander Carl",
+    "Mellor, David Thomas"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "gelman2013": [
+  {
+   "doi": "10.5040/9781501326028.0004",
+   "title": "The Garden Of Forking Paths",
+   "year": 2019,
+   "authors": [],
+   "journal": "High Heel",
+   "volume": null,
+   "issue": null,
+   "page": "1-28"
+  },
+  {
+   "doi": "10.1057/9781137457257.0008",
+   "title": "The Garden of Forking Paths",
+   "year": null,
+   "authors": [
+    "Watson, Alex"
+   ],
+   "journal": "New Directions in Travel Writing Studies",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ],
+ "hyndman2006": [
+  {
+   "doi": "10.1016/j.ijforecast.2006.03.001",
+   "title": "Another look at measures of forecast accuracy",
+   "year": 2006,
+   "authors": [
+    "Hyndman, Rob J.",
+    "Koehler, Anne B."
+   ],
+   "journal": "International Journal of Forecasting",
+   "volume": "22",
+   "issue": "4",
+   "page": "679-688"
+  },
+  {
+   "doi": "10.1109/ann.1993.264316",
+   "title": "Another look at forecast accuracy of neural networks",
+   "year": null,
+   "authors": [
+    "Brace, M.C.",
+    "Bui-Nguyen, V.",
+    "Schmidt, J."
+   ],
+   "journal": "[1993] Proceedings of the Second International Forum on Applications of Neural Networks to Power Systems",
+   "volume": null,
+   "issue": null,
+   "page": "389-394"
+  }
+ ],
+ "thalheimer2022": [
+  {
+   "doi": "10.2139/ssrn.4344458",
+   "title": "Large Weather and Conflict Effects on Internal Displacement in Somalia With Little Evidence of Feedback Onto Conflict",
+   "year": 2023,
+   "authors": [
+    "Thalheimer, Lisa",
+    "Schwarz, Moritz",
+    "Pretis, Felix"
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  },
+  {
+   "doi": "10.1016/j.gloenvcha.2023.102641",
+   "title": "Large weather and conflict effects on internal displacement in Somalia with little evidence of feedback onto conflict",
+   "year": 2023,
+   "authors": [
+    "Thalheimer, Lisa",
+    "Schwarz, Moritz P.",
+    "Pretis, Felix"
+   ],
+   "journal": "Global Environmental Change",
+   "volume": "79",
+   "issue": null,
+   "page": "102641"
+  }
+ ],
+ "coughlan2019": [
+  {
+   "doi": "10.5194/nhess-15-895-2015",
+   "title": "Forecast-based financing: an approach for catalyzing humanitarian action based on extreme weather and climate forecasts",
+   "year": 2015,
+   "authors": [
+    "Coughlan de Perez, E.",
+    "van den Hurk, B.",
+    "van Aalst, M. K.",
+    "Jongman, B.",
+    "Klose, T.",
+    "Suarez, P."
+   ],
+   "journal": "Natural Hazards and Earth System Sciences",
+   "volume": "15",
+   "issue": "4",
+   "page": "895-904"
+  },
+  {
+   "doi": "10.5194/nhessd-2-3193-2014",
+   "title": "Forecast-based financing: an approach for catalyzing humanitarian action based on extreme weather and climate forecasts",
+   "year": 2014,
+   "authors": [
+    "Coughlan de Perez, E.",
+    "van den Hurk, B.",
+    "van Aalst, M.",
+    "Jongman, B.",
+    "Klose, T.",
+    "Suarez, P."
+   ],
+   "journal": "",
+   "volume": null,
+   "issue": null,
+   "page": null
+  }
+ ]
+}
