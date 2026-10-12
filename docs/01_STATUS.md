@@ -96,3 +96,4 @@
 - 2026-10-05: predictores F1 y F3 construidos (sin relacionarlos con la variable respuesta): COD-AB → 76 claves
   PRMN; CHIRPS 1981–2026 por distrito (latencia medida de 9–26 días → entra hasta t−2); ACLED 2015–2026-03 por
   distrito y tipo. Pendiente de verificar los distritos padre de Badhan y Dhahar.
+- 2026-10-12: ADR-0004 enmienda 1 (vegetación, humedad del suelo, temperatura, ENSO/IOD).

@@ -123,3 +123,27 @@ absorberían lo que la tesis quiere atribuir a los predictores.
 - **ACLED.** `scripts/predictors/build_acled_district.py` → `acled_district_month.csv`, 2015-01 → 2026-03 (abril
   de 2026 está incompleto y se excluye). Ceros explícitos para todos los distritos (cobertura nacional). **ACLED no
   cubre V2 desde 2026-04 ni V3:** hace falta una nueva extracción antes de evaluar.
+
+## Enmienda 1 (2026-10-12) — conjunto climático alineado con los triggers oficiales
+
+**Motivo.** La lluvia sola no representa la sequía agropastoral de Somalia. El marco nacional de sequía usa SPI-3,
+zVCI-3 y humedad del suelo z-3, y el CDI de SWALIM combina lluvia, temperatura y NDVI (`12_MARCO_AA_SOMALIA.md`).
+La decisión se toma antes de relacionar cualquier predictor con la variable respuesta.
+
+**Familia F1 (clima observado) ampliada:**
+
+| Indicador | Fuente preferida | Climatología (fija) | Latencia en el origen |
+|---|---|---|---|
+| SPI-1/3/6 | CHIRPS v2.0 (construido) | 1981–2017 | t−2 (medida: 9–26 días tras fin de mes) |
+| Anomalía de vegetación (NDVI estandarizado / VCI) | MODIS MOD13A3 o eVIIRS | 2000–2017 | t−1 [VERIFICAR] |
+| Anomalía de humedad del suelo (z, 0–28 cm y 0–100 cm) | ERA5-Land | 1981–2017 | t−1 (≈5 días) [VERIFICAR] |
+| Anomalía de temperatura máxima | ERA5-Land o CHIRTS-ERA5 | 1981–2017 | t−1 [VERIFICAR] |
+
+**F2:** índices ENSO (ONI, NOAA CPC) e IOD (DMI, NOAA PSL), con la última publicación disponible en el origen.
+
+**Reglas añadidas:**
+1. **Un indicador por proceso en M1** (lluvia, vegetación, calor; humedad del suelo solo si sustituye a la
+   vegetación), para limitar la colinealidad. M3 puede usar todos.
+2. **El aporte del clima se evalúa como bloque** (ablación de F1 completa), no variable por variable.
+3. **CDI de SWALIM:** se añadirá como indicador operativo si llega, pero no sustituye al bloque.
+4. **La lista cerrada de transformaciones no cambia:** solo se añaden fuentes.
