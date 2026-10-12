@@ -97,3 +97,4 @@
   PRMN; CHIRPS 1981–2026 por distrito (latencia medida de 9–26 días → entra hasta t−2); ACLED 2015–2026-03 por
   distrito y tipo. Pendiente de verificar los distritos padre de Badhan y Dhahar.
 - 2026-10-12: ADR-0004 enmienda 1 (vegetación, humedad del suelo, temperatura, ENSO/IOD).
+- 2026-10-12: documento de tesis v2026-10b (Markdown y Word en thesis/word/) con bibliografía verificada; presentación de seguimiento (marca 3iS, logo ULoyola).
