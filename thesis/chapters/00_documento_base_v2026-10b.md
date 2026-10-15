@@ -111,7 +111,7 @@ Evaluar hasta qué punto, y bajo qué condiciones, la información sobre clima, 
 
 **PI1.** ¿Qué familias de información aportan capacidad predictiva incremental respecto a referencias basadas en la propia serie de desplazamiento?
 
-> *H1 (confirmatoria).* Con un horizonte de dos meses, un modelo con información de clima, conflicto y vulnerabilidad reduce el error absoluto en escala logarítmica frente a la referencia B3 y, solo si lo anterior se cumple, mejora la probabilidad pronosticada de pico (Brier) frente a la referencia B2. Ambas mejoras se exigen con intervalos de confianza del 95 % por encima de cero en la evaluación 2024–2026.
+> *H1 (confirmatoria).* Con un horizonte de dos meses, un modelo con información de clima, conflicto y vulnerabilidad reduce el error absoluto en escala logarítmica frente a la referencia basada en el historial del desplazamiento (B3, sección 6.7) y, solo si lo anterior se cumple, mejora la probabilidad pronosticada de pico (puntuación de Brier) frente a la media histórica del distrito (B2). Ambas mejoras se exigen con intervalos de confianza del 95 % por encima de cero en la evaluación 2024–2026.
 
 **PI2.** ¿Difiere la capacidad predictiva entre meses de flujo de fondo y meses de inicio de pico, y entre amenazas de evolución lenta y de aparición súbita?
 
@@ -260,9 +260,9 @@ Los modelos con predictores siguen una escalera de complejidad proporcional a un
 
 No se contemplan aprendizaje profundo ni modelos de regímenes latentes como modelo principal: no hay datos que los justifiquen y absorberían lo que la tesis quiere atribuir a los predictores. Solo la especificación con mejor desempeño en V1 se evalúa como confirmatoria en V2. La ablación por familias de predictores se reporta como análisis secundario. La importancia de variables (Lundberg y Lee, 2017) se interpreta como importancia predictiva, no causal.
 
-## 6.8 Reproducibilidad y ética
+## 6.8 Reproducibilidad y datos abiertos
 
-Todo el código, la configuración y el registro de decisiones están bajo control de versiones con commits fechados. Cada descarga de datos se identifica con su fecha y su hash SHA-256. Las referencias congeladas tienen una etiqueta propia en el repositorio. La tesis usa únicamente datos secundarios agregados por distrito, sin información personal; la necesidad de informe del Comité de Ética se consultará con la Escuela de Doctorado.
+Todo el código, la configuración y el registro de decisiones están bajo control de versiones con commits fechados. Cada descarga de datos se identifica con su fecha y su hash SHA-256. Las referencias congeladas tienen una etiqueta propia en el repositorio. La tesis usa únicamente datos abiertos, de acceso público y agregados por distrito, sin información personal ni datos de personas identificables.
 
 # 7. Resultados de la fase de desarrollo
 
@@ -473,11 +473,11 @@ OIM. (2016–2026). *Displacement Tracking Matrix (DTM) Somalia: Mobility Tracki
 | Referencias | B0–B3 congeladas; comparadores: B3 (error absoluto) y B2 (Brier) | 5 de octubre de 2026 |
 | Modelos y predictores | Escalera M1–M3; familias de clima, conflicto y vulnerabilidad con disponibilidad temporal; climatologías anteriores a 2018 | 5 y 12 de octubre de 2026 |
 
-# Anexo B. Cambios respecto a la versión de marzo de 2026 {.unnumbered}
+# Anexo B. Cambios respecto a la versión del último seguimiento {.unnumbered}
 
 : Tabla B1. Principales cambios del documento.
 
-| Aspecto | Marzo de 2026 | Octubre de 2026 |
+| Aspecto | Último seguimiento | Octubre de 2026 |
 |---|---|---|
 | Variable respuesta | Serie DTM mensual por distrito, supuesta homogénea | Red de ACNUR por distrito de origen; los instrumentos DTM no son equivalentes entre sí |
 | Medición | No se trataba | Bloque propio: concordancia, cobertura, ceros y revisiones |
