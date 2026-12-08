@@ -96,3 +96,43 @@ respecto a la versión v2026-10:
 
 No verificables por bloqueo de acceso automático (403) y retiradas del texto: International Crisis Group (2025),
 UNHCR (2024) *No Escape*, IOM (2019, 2020, 2023), NRC/DRC (2021).
+
+## A3. Incorporaciones del 2026-12-08 (carpeta `docs/bibliografia/` y búsqueda web; J. A. Achicanoy)
+
+Verificación por la API de Crossref el 2026-12-08 (`docs/referencias_verificacion/crossref_2026-12-08.json`).
+Síntesis y clasificación en `13_ESTADO_ARTE_2026-12.md`. VERIFICADA = DOI resuelto y metadatos coinciden; el uso en
+el texto sigue requiriendo leer el pasaje citado.
+
+| Clave | Referencia | DOI / URL | Estado | Acceso | Nota |
+|---|---|---|---|---|---|
+| tarraga2024 | Tárraga, J. M., Sevillano-Marco, E., Muñoz-Marí, J., Piles, M., Sitokonstantinou, V., Ronco, M., Miranda, M. T., Cerdà, J. y Camps-Valls, G. (2024). Causal discovery reveals complex patterns of drought-induced displacement. *iScience, 27*, 110628 | 10.1016/j.isci.2024.110628 | VERIFICADA | 2026-12-08 | PRMN semanal por distrito 2016–2023. Trabajo más cercano |
+| ronco2023 | Ronco, M., Tárraga, J. M., Muñoz, J., Piles, M., Sevillano Marco, E., Wang, Q. et al. (2023). Exploring interactions between socioeconomic context and natural hazards on human population displacement. *Nature Communications, 14*, 8004 | 10.1038/s41467-023-43809-8 | VERIFICADA | 2026-12-08 | Primer autor Ronco (no Sevillano Marco) |
+| mester2025 | Mester, B., Frieler, K., Korup, O., Desai, B. y Schewe, J. (2025). Socioeconomic predictors of vulnerability to flood-induced displacement. *Nature Communications, 16*, 8296 | 10.1038/s41467-025-64015-8 | VERIFICADA | 2026-12-08 | |
+| see2025 | See, S., Opdyke, A. y Banki, S. (2025). A review of the climate change-disaster-conflict nexus… *Climate and Development, 18*, 240–253 | 10.1080/17565529.2025.2514027 | VERIFICADA | 2026-12-08 | |
+| black2011gec | Black, R., Adger, W. N., Arnell, N. W., Dercon, S., Geddes, A. y Thomas, D. S. G. (2011). The effect of environmental change on human migration. *GEC, 21*(S1), S3–S11 | 10.1016/j.gloenvcha.2011.10.001 | VERIFICADA | 2026-12-08 | Distinto de Black et al. (2011) *Nature* |
+| helbling2023 | Helbling, M. et al. (2023). Measuring the effect of climate change on migration flows. *PLOS Climate, 2*(1), e0000078 | 10.1371/journal.pclm.0000078 | VERIFICADA | 2026-12-08 | Clave para P1 |
+| berlemann2021 | Berlemann, M. y Tran, T. X. (2021). Tropical storms and temporary migration in Vietnam. *PDR, 47*(4), 1107–1142 | 10.1111/padr.12455 | VERIFICADA | 2026-12-08 | |
+| dehaas2019 | de Haas, H. et al. (2019). International migration: Trends, determinants, and policy effects. *PDR, 45*(4), 885–922 | 10.1111/padr.12291 | VERIFICADA | 2026-12-08 | |
+| micevska2021 | Micevska, M. (2021). Revisiting forced migration: A machine learning perspective. *EJPE, 70*, 102044 | 10.1016/j.ejpoleco.2021.102044 | VERIFICADA | 2026-12-08 | |
+| silchenko2023 | Silchenko, D. y Murray, U. (2023). Migration and climate change – The role of social protection. *Climate Risk Management, 39*, 100472 | 10.1016/j.crm.2022.100472 | VERIFICADA | 2026-12-08 | |
+| lealfilho2023 | Leal Filho, W. et al. (2023). Assessing causes and implications of climate-induced migration in Kenya and Ethiopia. *Env. Sci. & Policy, 150*, 103577 | 10.1016/j.envsci.2023.103577 | VERIFICADA | 2026-12-08 | Evidencia por expertos |
+| byakatonda2021 | Byakatonda, J. et al. (2021). Over a century evidence of historical and recent dryness/wetness… *Met. Appl., 28*, e2028 | 10.1002/met.2028 | VERIFICADA | 2026-12-08 | |
+| plyer2010 | Plyer, A., Bonaguro, J. y Hodges, K. (2010). Using administrative data to estimate population displacement… *Popul. Environ., 31*, 150–175 | 10.1007/s11111-009-0091-3 | VERIFICADA | 2026-12-08 | Crossref fecha 2009 (online); volumen de 2010 |
+| wang2024physa | Wang, K., Xiong, L. y Xue, R. (2024). Real-time data stream learning… *Physica A, 633*, 129429 | 10.1016/j.physa.2023.129429 | VERIFICADA | 2026-12-08 | Marginal |
+| griffith2020 | Griffith, D. (2020). Environmental change and human migration… *Coastal Management, 48*(5), 398–417 | 10.1080/08920753.2020.1795968 | VERIFICADA | 2026-12-08 | Marginal |
+| adan2025 | Adan, M. Y. (2025). Human security under climate stress… *Front. Polit. Sci., 7*, 1708512 | 10.3389/fpos.2025.1708512 | VERIFICADA | 2026-12-08 | Ensayo; no para afirmaciones empíricas |
+| castles2013 / castelli2018 | Castles (2013) *J. Intercult. Stud. 34*, 122–140; Castelli (2018) *J. Travel Med. 25* | 10.1080/07256868.2013.781916; 10.1093/jtm/tay040 | VERIFICADA | 2026-12-08 | Teoría general |
+| arxiv2506.22120 | *Walking through complex spatial patterns of climate and conflict-induced displacements* (2025) | arXiv:2506.22120 | PENDIENTE | | Preprint; autores por confirmar (arXiv API 429) |
+| arxiv2201.08006 | *Predictive modeling of movements of refugees and IDPs: Towards a computational framework* (caso Jetson) | arXiv:2201.08006 | PENDIENTE | | Autores por confirmar |
+| pietrostefani2025 | Pietrostefani, E. et al. (2025). *Dynamic estimates of displacement in disaster regions*. OIM | arXiv:2511.01955 | PENDIENTE | | Cita requerida tomada del PDF |
+| dtmdrc2026 | OIM-DTM y DRC Foresight (2026). *Somalia multi-hazard displacement projections, Apr–Jun 2026* | PDF en `docs/bibliografia/Otros/` | PENDIENTE | | Localizar URL pública |
+| unhcr_lift2025 | UNHCR (2025). *Climate and Displacement Workshop report*, Nairobi, 4–5 nov 2025 | unhcr.org/sites/default/files/2025-11/2025_nairobi_workshop_report.pdf | PENDIENTE | | Proyecto UNHCR/LIST (Yu Li) |
+| clifdew2026 | UNHCR (2026). *CLIFDEW-GRID: Predicting forced displacement in the context of climate change* + nota técnica 2 | unhcr.org/sites/default/files/2026-02/clifdew-grid-predicting-forced-displacement-context-climate-change-report.pdf | PENDIENTE | | |
+| cima_idmc2024 | CIMA e IDMC (2024). *Flood and drought displacement risk in Ethiopia, Somalia and Sudan* | internal-displacement.org/publications/flood-and-drought-displacement-risk-in-ethiopia-somalia-and-sudan | PENDIENTE | | |
+| abdillahi2026 | Abdillahi, O. et al. (2026). EGU26-23029 | meetingorganizer.copernicus.org/EGU26/EGU26-23029.html | PENDIENTE | | Resumen de congreso |
+| nguyen2026 | Nguyen, H.-M.-T. et al. (2026). EGU26-16224 | meetingorganizer.copernicus.org/EGU26/EGU26-16224.html | PENDIENTE | | Resumen de congreso |
+| psmn_q1_2026 | UNHCR (2026). *Somalia PSMN Q1 2026 dashboard* | ecoi.net (copia); localizar en data.unhcr.org | PENDIENTE | | Cifras T1-2026 |
+| iom_ehoa2025 | OIM (2025). *Navigating climate, conflict and migration: Insights from Ethiopia and the EHoA* | PDF en `docs/bibliografia/` | PENDIENTE | | Contexto |
+
+Fuera de alcance (no se registran como citables): bloque latinoamericano, Alerstam et al. (2003, migración animal),
+GOMR de la OIM y RMRP 2024. Ver `13_ESTADO_ARTE_2026-12.md` §1.5.

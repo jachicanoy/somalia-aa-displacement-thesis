@@ -47,3 +47,9 @@ docs/referencias_aa/**
 # Baseline predictions (regenerable; sha256 recorded in config/config.yaml)
 outputs/baselines_v1/v1_predictions_*.csv
 outputs/baselines_v1/*.log
+
+# Bibliography PDFs (copyrighted; synthesis lives in docs/13_ESTADO_ARTE_2026-12.md)
+docs/bibliografia/**
+
+# D1 verification scratch tables (rebuilt copies of frozen data)
+outputs/d1_verify/

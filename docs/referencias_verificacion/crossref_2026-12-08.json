@@ -1,0 +1,176 @@
+{
+ "10.1016/j.isci.2024.110628": {
+  "ok": true,
+  "authors": "Tárraga, Sevillano-Marco, Muñoz-Marí, Piles, Sitokonstantinou, Ronco et al.",
+  "year": 2024,
+  "title": "Causal discovery reveals complex patterns of drought-induced displacement",
+  "container": "iScience",
+  "vol": "27",
+  "art": "110628"
+ },
+ "10.1038/s41467-025-64015-8": {
+  "ok": true,
+  "authors": "Mester, Frieler, Korup, Desai, Schewe",
+  "year": 2025,
+  "title": "Socioeconomic predictors of vulnerability to flood-induced displacement",
+  "container": "Nature Communications",
+  "vol": "16",
+  "art": "8296"
+ },
+ "10.1038/s41467-023-43809-8": {
+  "ok": true,
+  "authors": "Ronco, Tárraga, Muñoz, Piles, Marco, Wang et al.",
+  "year": 2023,
+  "title": "Exploring interactions between socioeconomic context and natural hazards on human population displacement",
+  "container": "Nature Communications",
+  "vol": "14",
+  "art": "8004"
+ },
+ "10.1080/17565529.2025.2514027": {
+  "ok": true,
+  "authors": "See, Opdyke, Banki",
+  "year": 2025,
+  "title": "A review of the climate change-disaster-conflict nexus and humanitarian framing of complex displacement contexts",
+  "container": "Climate and Development",
+  "vol": "18",
+  "art": "240-253"
+ },
+ "10.1016/j.gloenvcha.2011.10.001": {
+  "ok": true,
+  "authors": "Black, Adger, Arnell, Dercon, Geddes, Thomas",
+  "year": 2011,
+  "title": "The effect of environmental change on human migration",
+  "container": "Global Environmental Change",
+  "vol": "21",
+  "art": "S3-S11"
+ },
+ "10.1371/journal.pclm.0000078": {
+  "ok": true,
+  "authors": "Helbling, Rybski, Schewe, Siedentop, Glockmann, Heider et al.",
+  "year": 2023,
+  "title": "Measuring the effect of climate change on migration flows: Limitations of existing data and analytical frameworks",
+  "container": "PLOS Climate",
+  "vol": "2",
+  "art": "e0000078"
+ },
+ "10.1016/j.ejpoleco.2021.102044": {
+  "ok": true,
+  "authors": "Micevska",
+  "year": 2021,
+  "title": "Revisiting forced migration: A machine learning perspective",
+  "container": "European Journal of Political Economy",
+  "vol": "70",
+  "art": "102044"
+ },
+ "10.1111/padr.12455": {
+  "ok": true,
+  "authors": "Berlemann, Tran",
+  "year": 2021,
+  "title": "Tropical Storms and Temporary Migration in Vietnam",
+  "container": "Population and Development Review",
+  "vol": "47",
+  "art": "1107-1142"
+ },
+ "10.1111/padr.12291": {
+  "ok": true,
+  "authors": "de Haas, Czaika, Flahaux, Mahendra, Natter, Vezzoli et al.",
+  "year": 2019,
+  "title": "International Migration: Trends, Determinants, and Policy Effects",
+  "container": "Population and Development Review",
+  "vol": "45",
+  "art": "885-922"
+ },
+ "10.1016/j.crm.2022.100472": {
+  "ok": true,
+  "authors": "Silchenko, Murray",
+  "year": 2023,
+  "title": "Migration and climate change – The role of social protection",
+  "container": "Climate Risk Management",
+  "vol": "39",
+  "art": "100472"
+ },
+ "10.1016/j.envsci.2023.103577": {
+  "ok": true,
+  "authors": "Leal Filho, Ayal, Chamma, Kovaleva, Nagle Alverio, Nzengya et al.",
+  "year": 2023,
+  "title": "Assessing causes and implications of climate-induced migration in Kenya and Ethiopia",
+  "container": "Environmental Science &amp; Policy",
+  "vol": "150",
+  "art": "103577"
+ },
+ "10.1016/j.physa.2023.129429": {
+  "ok": true,
+  "authors": "Wang, Xiong, Xue",
+  "year": 2024,
+  "title": "Real-time data stream learning for emergency decision-making under uncertainty",
+  "container": "Physica A: Statistical Mechanics and its Applications",
+  "vol": "633",
+  "art": "129429"
+ },
+ "10.3389/fpos.2025.1708512": {
+  "ok": true,
+  "authors": "Adan",
+  "year": 2025,
+  "title": "Human security under climate stress: environmental peacebuilding pathways in Somalia",
+  "container": "Frontiers in Political Science",
+  "vol": "7",
+  "art": "1708512"
+ },
+ "10.1002/met.2028": {
+  "ok": true,
+  "authors": "Byakatonda, Openy, Sempewo, Mucunguzi",
+  "year": 2021,
+  "title": "Over a century evidence of historical and recent dryness/wetness in sub‐humid areas: A Uganda, East African case",
+  "container": "Meteorological Applications",
+  "vol": "28",
+  "art": "e2028"
+ },
+ "10.1007/s11111-009-0091-3": {
+  "ok": true,
+  "authors": "Plyer, Bonaguro, Hodges",
+  "year": 2009,
+  "title": "Using administrative data to estimate population displacement and resettlement following a catastrophic U.S. disaster",
+  "container": "Population and Environment",
+  "vol": "31",
+  "art": "150-175"
+ },
+ "10.1080/08920753.2020.1795968": {
+  "ok": true,
+  "authors": "Griffith",
+  "year": 2020,
+  "title": "Environmental Change and Human Migration: Stylized Facts from Puerto Rico and Honduras",
+  "container": "Coastal Management",
+  "vol": "48",
+  "art": "398-417"
+ },
+ "10.48550/arXiv.2511.01955": {
+  "ok": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ "10.48550/arXiv.2506.22120": {
+  "ok": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ "10.48550/arXiv.2201.08006": {
+  "ok": false,
+  "err": "HTTP Error 404: Not Found"
+ },
+ "10.1093/jtm/tay040": {
+  "ok": true,
+  "authors": "Castelli",
+  "year": 2018,
+  "title": "Drivers of migration: why do people move?",
+  "container": "Journal of Travel Medicine",
+  "vol": "25",
+  "art": ""
+ },
+ "10.1080/07256868.2013.781916": {
+  "ok": true,
+  "authors": "Castles",
+  "year": 2013,
+  "title": "The Forces Driving Global Migration",
+  "container": "Journal of Intercultural Studies",
+  "vol": "34",
+  "art": "122-140"
+ }
+}
