@@ -178,3 +178,13 @@ doctorando tomadas antes de relacionar ningún predictor con la variable respues
 Código: `src/somdisp/fewsnet.py`, `scripts/pipeline/d2_build_f4.py`; pruebas en `tests/test_fewsnet.py`.
 Salidas: `data/interim/predictors/fewsnet_classification_district_report.csv` (sha256 31a10f5e…912d) y
 `fsnau_prices_district_month.csv` (sha256 1dabf4a0…51a3).
+
+## Nota de implementación 3 (2026-12-08) — CHIRPS actualizado y covariables estáticas
+
+- **CHIRPS** migrado a `somdisp.chirps` (ruta nueva del CHC). Regresión exacta (diferencia 0, mismos píxeles) en 2018-01 y
+  2026-08; añadidos 2026-09 y 2026-10 (publicados el 15-oct y el 13-nov: latencia t−2 confirmada).
+- **Población:** WorldPop 2017 (último año anterior al desarrollo), suma por distrito. Total 14,4 M.
+- **Zonas de medios de vida:** FEWS NET SO_LHZ_2015; sistema de vida fijado por nombre de zona (el campo `zone_type` de la
+  API es incoherente y no se usa). Zona dominante por superficie: 54 distritos pastorales, 19 agropastorales, 2
+  ribereños, 1 urbano (Banadir). Esta tabla permite aplicar la agrupación por zona de los umbrales de pico prevista en
+  el ADR-0003 para distritos con < 48 meses observados (todos fuera de S2); no se aplica sin decisión del doctorando.

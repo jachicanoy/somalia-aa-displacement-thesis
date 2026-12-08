@@ -134,3 +134,7 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   en verde. Limitación: 53–71 % de los precios distrito-mes son regionales. Siguiente en D2: CHIRPS al paquete (ruta nueva,
   hasta oct-2026), vegetación, humedad del suelo, temperatura, población y zonas de medios de vida; nuevas descargas de
   PSMN y ACLED (manuales).
+- 2026-12-08: **D2, clima y estáticas.** CHIRPS migrado a `somdisp.chirps` (regresión exacta; ahora hasta 2026-10).
+  Covariables estáticas: WorldPop 2017 y zonas de medios de vida FEWS NET 2015 (`static_district.csv`). 25 pruebas en verde.
+  Pendiente en D2: vegetación (NDVI), humedad del suelo y temperatura (ERA5-Land o CHIRTS-ERA5); descargas manuales de PSMN
+  (sep–nov 2026) y ACLED (instrucciones en `docs/15_DESCARGAS_MANUALES.md`).
