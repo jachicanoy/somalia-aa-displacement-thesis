@@ -2,7 +2,7 @@
 
 > Fuente de verdad del estado. Actualizar al cierre de cada sesión (fecha, qué cambió, siguiente paso).
 
-**Última actualización:** 2026-10-03
+**Última actualización:** 2026-12-08
 
 ## Hecho
 - Repositorio creado desde cero: reglas (`CLAUDE.md`), documentos de gobierno, estructura de código y datos.
@@ -37,17 +37,32 @@
   desde 2016) como fuente de predictores; triggers oficiales sin verificación formal (posible artículo); las activaciones
   de AA desde oct-2023 deben registrarse como covariable; el mes puede ser demasiado grueso para inundaciones.
 
-## Siguiente paso
-0. Consultar a UNHCR Somalia/NRC: fecha y cambios de método PRMN → PSMN, causas de la menor cobertura en 2024–2025 y licencia de la exportación.
-1. Visto bueno de la dirección al ADR-0001; después, ajustar O1 y §5.2 del documento base y `04_METHODS`.
-2. ADR-0002: unidad espacial (tratamiento de Banadir) y resolución temporal; tabla de correspondencias de distritos.
-3. Verificar referencias y cifras marcadas en el documento base (`02_VERIFIED_SOURCES.md`).
-4. Reconstruir la cobertura ETT desde las hojas "Data collection week" (separar ceros de "no evaluado").
-5. Registrar la procedencia (URL, fecha, licencia) de cada archivo en `02_VERIFIED_SOURCES.md`; obtener límites administrativos y CHIRPS crudo.
-6. Reorganizar `data/raw` por instrumento (si se aprueba) y generar `data/MANIFEST.sha256`.
-7. Revisar `03_PUBLICATION_PLAN.md`: un artículo JCR temprano y 2 congresos internacionales (requisito del DAD para el depósito).
-8. Pedir a FSNAU el histórico del tablero EW-EA y a SWALIM las series de CDI y de aforos (ver `12_MARCO_AA_SOMALIA.md` §3).
-9. Subir el repositorio a GitHub (el remoto aún no está configurado en local).
+## Siguiente paso (fase de desarrollo, desde 2026-12-08)
+
+Indicación de la dirección en el último seguimiento: **centrarse en el desarrollo**. Orden propuesto (pendiente de
+confirmación del autor, paso a paso):
+
+1. **D1 — Consolidación y limpieza del pipeline (O1, O2).** Pasar la lógica de `scripts/analysis` y
+   `scripts/predictors` a `src/somdisp` (lectura PRMN/PSMN, regla R2, panel S2, agregación a distrito), con pruebas
+   `pytest` de la regla cero/faltante, de las fechas de disponibilidad (sin leakage) y de los cruces de distritos;
+   generar `data/MANIFEST.sha256` y diccionarios de datos. Resolver Badhan/Dhahar.
+2. **D2 — Completar predictores del ADR-0004 + enmienda 1** con fecha real de publicación: vegetación (eVIIRS/MODIS),
+   humedad del suelo y temperatura (ERA5-Land), IPC (HDX), precios WFP, población (WorldPop), zonas de medios de vida;
+   nueva extracción de ACLED.
+3. **D3 — Matriz de diseño "as-of"** (origen t, latencia L = 2, h = 2) para V1 y V2, con prueba automática de que
+   ninguna variable usa información posterior al origen.
+4. **D4 — Congelar el pre-registro** (`06_PREREGISTRATION.md`) con etiqueta fechada.
+5. **D5 — Escalera M1 → M2 → M3 solo en V1**; elegir una especificación confirmatoria.
+6. **D6 — Evaluación V2 una sola vez**; V3 como réplica prospectiva.
+
+En paralelo: manuscrito de P1; búsqueda en Scopus/WoS (incluir Tárraga et al. 2024, Jetson, UNHCR/LIST);
+guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-DRC como comparador exploratorio en V3
+(requeriría enmienda previa al ADR-0003).
+
+### Pendientes heredados (no bloquean el desarrollo)
+- Visto bueno formal de la dirección a ADR-0001–0004 (confirmar si se dio en la reunión).
+- Respuesta de ACNUR sobre PRMN → PSMN; solicitudes a FSNAU/SWALIM.
+- Subir el repositorio a GitHub (remoto sin configurar).
 
 ### 2026-10-05 (tarde) — P1: concordancia y búsqueda bibliográfica
 
@@ -98,3 +113,17 @@
   distrito y tipo. Pendiente de verificar los distritos padre de Badhan y Dhahar.
 - 2026-10-12: ADR-0004 enmienda 1 (vegetación, humedad del suelo, temperatura, ENSO/IOD).
 - 2026-10-12: documento de tesis v2026-10b (Markdown y Word en thesis/word/) con bibliografía verificada; presentación de seguimiento (marca 3iS, logo ULoyola).
+
+- 2026-12-08: **bibliografía integrada.** Inventario y clasificación de `docs/bibliografia/` (43 archivos) y búsqueda
+  web sobre desplazamiento asociado a clima/amenazas → `13_ESTADO_ARTE_2026-12.md`; 17 referencias nuevas verificadas en
+  Crossref y 11 pendientes (`02_VERIFIED_SOURCES.md` §A3). Hallazgos: Tárraga et al. (2024, iScience) usa PRMN por
+  distrito con casi los mismos predictores (descubrimiento causal, sin evaluación fuera de muestra); UNHCR/LIST
+  pronostica desplazamiento por inundación con PSMN (sin artículo publicado localizado); DTM-DRC publica proyecciones
+  trimestrales por distrito. El bloque latinoamericano de la carpeta queda fuera de alcance. El portal DTM de rutas
+  migratorias es migración internacional: no se usa. La tesis pasa a fase de desarrollo (ver "Siguiente paso").
+- 2026-12-08: **D1 completado** (`docs/14_D1_CONSOLIDACION_PIPELINE.md`). Paquete `src/somdisp` comentado línea a línea;
+  `scripts/pipeline/d1_rebuild_and_verify.py` reproduce exposición, panel, umbrales y ACLED (y y máscara idénticas;
+  diferencias de 1e-16 en la exposición por plataforma); 18 pruebas pytest en verde, incluida la de leakage con datos
+  reales; `data/MANIFEST.sha256` (86 archivos); diccionarios en `data/dictionaries/`; coordenadas de Badhan y Dhahar con
+  fuente (padres sin cambios). Datos nuevos detectados: CHIRPS hasta oct-2026 (ruta nueva en el CHC), IPC en HDX
+  (2026-11-26), precios WFP (2026-11-22), COD-AB actualizado (2026-12-08). Siguiente: D2.
