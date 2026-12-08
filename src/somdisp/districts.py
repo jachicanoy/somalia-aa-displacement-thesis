@@ -21,6 +21,23 @@ CROSSWALK: dict[str, str] = {
     "dhuusamarreeb": "dhuusamarreeb", "dhusamareb": "dhuusamarreeb",  # Dhuusamarreeb variants
     "qansaxdheere": "qansaxdheere",  # identity entry kept from the original code
     "bulobuurto": "buloburto", "buloburte": "buloburto", "bulaburde": "buloburto",  # Bulo Burto variants
+    # Added 2026-12-08 (D2) for FEWS NET / FSNAU spellings; each is a spelling of the same district.
+    # D1 regression tests confirm that none of them changes the PSMN or ACLED mapping.
+    "aadanyabaal": "adanyabaal",  # Aadan Yabaal (FEWS NET)
+    "baydhabo": "baidoa",  # Baydhabo = Baidoa (FEWS NET)
+    "beledweyn": "beletweyne",  # Beledweyn (FEWS NET)
+    "beledxaawo": "beletxaawo",  # Beled Xaawo (FEWS NET)
+    "bosaaso": "bossaso",  # Bosaaso (FEWS NET)
+    "butinle": "burtinle",  # Butinle (FEWS NET)
+    "caynaba": "caynabo",  # Caynaba (FEWS NET)
+    "gabiley": "gebiley",  # Gabiley (FEWS NET)
+    "goldogob": "galdogob",  # Goldogob (FEWS NET)
+    "lughaya": "lughaye",  # Lughaya (FEWS NET)
+    "oodweyne": "owdweyne",  # Oodweyne (FEWS NET)
+    "sheekh": "sheikh",  # Sheekh (FEWS NET)
+    "talex": "taleex",  # Talex (FEWS NET)
+    "tiyeglow": "tayeeglow",  # Tiyeglow (FEWS NET)
+    "mogadishu": "banadir",  # FEWS NET names the Banadir district after its city; PRMN/ACLED use 'Banadir'
 }
 
 # PRMN districts with no COD-AB polygon and no ACLED admin2. They inherit climate/conflict values

@@ -136,3 +136,14 @@ el texto sigue requiriendo leer el pasaje citado.
 
 Fuera de alcance (no se registran como citables): bloque latinoamericano, Alerstam et al. (2003, migración animal),
 GOMR de la OIM y RMRP 2024. Ver `13_ESTADO_ARTE_2026-12.md` §1.5.
+
+## B2. Fuentes de datos incorporadas el 2026-12-08 (D2; J. A. Achicanoy / Claude)
+
+| Clave | Fuente | Archivos | URL | Acceso | Licencia / términos | Estado |
+|---|---|---|---|---|---|---|
+| fewsnet_prices | FSNAU/FEWS NET, precios de mercado de Somalia (FEWS NET Data Warehouse) | `data/raw/FEWSNET/fdw_marketpricefacts_SO.csv` | https://fdw.fews.net/api/marketpricefacts.csv?country_code=SO | 2026-12-08 | `data_usage_policy = Public` en todas las filas; datos de terceros (FSNAU) | USABLE |
+| fewsnet_ipc | FEWS NET, clasificación compatible con IPC de Somalia | `data/raw/FEWSNET/fdw_ipcphase_SO.csv` | https://fdw.fews.net/api/ipcphase.csv?country_code=SO | 2026-12-08 | `data_usage_policy = Public` | USABLE |
+| ipc_hdx | IPC Somalia, Technical Working Group (HDX `somalia-acute-food-insecurity-country-data`) | `data/raw/IPC/` (3 CSV) | ver `ACCESS_DATE.txt` | 2026-12-08 | CC0 | USABLE (solo sensibilidad V2; desde 2021-01) |
+| wfp_prices_hdx | WFP, precios de alimentos de Somalia (HDX) | `data/raw/WFP_PRICES/` | ver `ACCESS_DATE.txt` | 2026-12-08 | CC BY-IGO | **EXCLUIDA**: datos hasta 2021-11 |
+
+Hashes en cada `ACCESS_DATE.txt` y en `data/MANIFEST.sha256`.

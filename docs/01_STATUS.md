@@ -127,3 +127,10 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   reales; `data/MANIFEST.sha256` (86 archivos); diccionarios en `data/dictionaries/`; coordenadas de Badhan y Dhahar con
   fuente (padres sin cambios). Datos nuevos detectados: CHIRPS hasta oct-2026 (ruta nueva en el CHC), IPC en HDX
   (2026-11-26), precios WFP (2026-11-22), COD-AB actualizado (2026-12-08). Siguiente: D2.
+- 2026-12-08: **D2, bloque F4 construido** (ADR-0004, nota de implementación 2). Decisiones del doctorando: A1 (FEWS NET
+  como serie única de inseguridad alimentaria, solo Outlooks), B1 (mediana regional por artículo para distritos sin
+  mercado), C (disponibilidad R + 2). Precios WFP de HDX descartados (terminan en 2021-11); precios FSNAU obtenidos de la
+  API pública de FEWS NET (2002 → 2026-10). Módulo `somdisp.fewsnet`, script `scripts/pipeline/d2_build_f4.py`, 21 pruebas
+  en verde. Limitación: 53–71 % de los precios distrito-mes son regionales. Siguiente en D2: CHIRPS al paquete (ruta nueva,
+  hasta oct-2026), vegetación, humedad del suelo, temperatura, población y zonas de medios de vida; nuevas descargas de
+  PSMN y ACLED (manuales).

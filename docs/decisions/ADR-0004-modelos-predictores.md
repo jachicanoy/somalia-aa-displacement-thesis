@@ -147,3 +147,34 @@ La decisión se toma antes de relacionar cualquier predictor con la variable res
 2. **El aporte del clima se evalúa como bloque** (ablación de F1 completa), no variable por variable.
 3. **CDI de SWALIM:** se añadirá como indicador operativo si llega, pero no sustituye al bloque.
 4. **La lista cerrada de transformaciones no cambia:** solo se añaden fuentes.
+
+## Nota de implementación 2 (2026-12-08) — familia F4 (vulnerabilidad)
+
+No modifica la decisión: concreta la vía de acceso a las fuentes ya previstas (IPC, FSNAU, WFP). Decisiones del
+doctorando tomadas antes de relacionar ningún predictor con la variable respuesta:
+
+- **Precios WFP (HDX) descartados.** La ficha de HDX indica una actualización de 2026-11-22, pero los datos terminan en
+  2021-11 (25 mercados). No cubren V2. Se conservan en `data/raw/WFP_PRICES/` como evidencia.
+- **Precios FSNAU vía FEWS NET Data Warehouse** (API pública, sin credenciales; `data/raw/FEWSNET/`): 39 mercados en 38
+  distritos, 2002 → 2026-10. Artículos fijos: arroz, agua, cabra, jornal y el cereal local de cada mercado (el de más
+  observaciones en 2016–2023 entre sorgo rojo, maíz blanco y sorgo blanco; fijado a priori). Términos de intercambio en
+  moneda local: kg de cereal por jornal y por cabra.
+- **A1. Inseguridad alimentaria = clasificación compatible con IPC de FEWS NET**, una sola serie 2016-10 → 2026-10
+  (29 Outlooks: feb, jun y oct). Solo los Outlooks: las actualizaciones mensuales existen desde 2019 y cambiarían la
+  cadencia dentro del desarrollo. Indicadores por distrito: fase máxima y proporción de unidades zona×distrito en fase
+  3+, para situación actual (CS) y proyecciones ML1 y ML2 (proporción no ponderada: no hay áreas ni población por
+  unidad). Faltan los Outlooks de feb y jun de 2025 (interrupción de FEWS NET), dentro de V2. El IPC oficial (HDX, desde
+  2021-01) queda solo para sensibilidad en V2. Cambios de protocolo dentro de la serie: IPC 2.0 → 3.0 (2019) → 3.1
+  (2022).
+- **B1. Distritos sin mercado:** mediana de los mercados de su región (admin1 de COD-AB), artículo por artículo, con
+  bandera `imp_<variable>`. En 2018–2023, entre el 53 % y el 71 % de los valores distrito-mes son regionales: **la señal
+  de precios es esencialmente regional** (limitación declarada).
+- **C. Disponibilidad:** un Outlook o un precio del mes R se usa desde el origen R + 2. Evidencia de publicación: el
+  Outlook de jun-2019 se emitió el 2019-07-01 (FSNAU); el de feb-2024 se anunció para principios de marzo (Key Message
+  Update de ene-2024). Precios FSNAU: R + 2, igual que la variable respuesta [VERIFICAR con fechas de los Market Updates].
+- **Mapa de distritos de FEWS NET (74):** su Badhan cubre el antiguo Laasqoray y no existe Dhahar; Laasqoray y Dhahar
+  toman el valor de Badhan (columna `source`).
+
+Código: `src/somdisp/fewsnet.py`, `scripts/pipeline/d2_build_f4.py`; pruebas en `tests/test_fewsnet.py`.
+Salidas: `data/interim/predictors/fewsnet_classification_district_report.csv` (sha256 31a10f5e…912d) y
+`fsnau_prices_district_month.csv` (sha256 1dabf4a0…51a3).
