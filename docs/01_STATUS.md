@@ -149,3 +149,7 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   DMI detenido en may-2026 (cubre V2, no V3). Siguiente: D4 (congelar el pre-registro), requiere revisión del doctorando.
 - 2026-12-09: **ENSO e IOD actualizados y D3 recalculado.** ONI hasta SON-2026; DMI recalculado con ERSSTv5 para toda la
   serie (la fuente HadISST de PSL estaba detenida en may-2026), corte t−2. D3: 0 violaciones; el DMI cubre ya V3.
+- 2026-12-09: **D4 preparado.** `docs/06_PREREGISTRATION.md` v0.9 (`READY_FOR_FREEZE`): pregunta e hipótesis, conjuntos
+  V1–V3, predictores y decisiones de construcción, modelos M1–M3 con rejillas, regla de selección en V1, métricas,
+  sensibilidades e interpretaciones pre-declaradas. Decisión: **no congelar hasta la reunión con la dirección del
+  2026-12-10**, para incorporar sus observaciones sin enmiendas. Material de la reunión: `docs/17_REUNION_DIRECCION_2026-12-10.md`.
