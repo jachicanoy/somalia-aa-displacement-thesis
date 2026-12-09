@@ -3,7 +3,8 @@
 ACLED is revised long after the events (median last modification 1,199 days after the event, audit
 Step 05) and only one vintage exists: any model using these features gives an OPTIMISTIC bound of the
 conflict contribution. Months with no event are explicit zeros (ACLED has national coverage, unlike PSMN).
-Reproduces scripts/predictors/build_acled_district.py exactly.
+Fix 2026-12-09: the April-2026 export repeats most Somali rows (75,445 rows, 39,583 unique events), and the October
+table counted them twice. Events are now de-duplicated by `event_id_cnty`. The December-2026 extraction is the one used.
 """
 from __future__ import annotations  # modern type hints on Python 3.10
 
@@ -25,9 +26,10 @@ TYPES = {  # ACLED event_type -> short column suffix
 
 def build_acled_district_month(raw_csv: Path, district_keys: list[str], last_full_month: str) -> pd.DataFrame:
     """Events by type, total events and fatalities per district key and month up to `last_full_month`."""
-    a = pd.read_csv(raw_csv, usecols=["country", "admin2", "event_date", "event_type", "fatalities"],
-                    low_memory=False)  # read only the needed columns
+    a = pd.read_csv(raw_csv, usecols=["event_id_cnty", "country", "admin2", "event_date", "event_type", "fatalities"],
+                    low_memory=False)  # read only the needed columns (event id included for de-duplication)
     a = a[(a["country"] == "Somalia") & a["admin2"].notna()].copy()  # Somalia events with a district
+    a = a.drop_duplicates(subset="event_id_cnty", keep="last")  # one row per event (the April-2026 export repeats rows)
     a["district"] = a["admin2"].map(key)  # harmonised district (ACLED codes Mogadishu as 'Banadir')
     a["month"] = pd.to_datetime(a["event_date"]).dt.to_period("M").astype(str)  # calendar month of the event
     a = a[a["month"] <= last_full_month]  # drop the last, partially covered month

@@ -138,3 +138,8 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   Covariables estáticas: WorldPop 2017 y zonas de medios de vida FEWS NET 2015 (`static_district.csv`). 25 pruebas en verde.
   Pendiente en D2: vegetación (NDVI), humedad del suelo y temperatura (ERA5-Land o CHIRTS-ERA5); descargas manuales de PSMN
   (sep–nov 2026) y ACLED (instrucciones en `docs/15_DESCARGAS_MANUALES.md`).
+- 2026-12-09: **D2 completado.** Descargas del doctorando verificadas e integradas: ERA5-Land y NDVI (GEE), ACLED
+  (2026-12-09) y PSMN (2026-12-09). **ACLED: la tabla de octubre contaba dos veces la mayoría de los eventos** (duplicados en
+  la extracción de abril); corregido y reconstruido. PSMN: revisiones ≤ 1 % en 3 meses recientes. 27 pruebas en verde.
+  Predictores listos en `data/interim/predictors/`: CHIRPS, ERA5-Land, NDVI, ACLED, FEWS NET, precios FSNAU, estáticas.
+  Siguiente: D3 (matriz de diseño as-of con anomalías sobre climatologías previas a 2018).

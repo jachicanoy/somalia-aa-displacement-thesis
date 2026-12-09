@@ -23,8 +23,7 @@ import pandas as pd  # tabular data
 ROOT = Path(__file__).resolve().parents[2]  # repository root
 sys.path.insert(0, str(ROOT / "src"))  # make `somdisp` importable without installing it
 
-from somdisp.acled import build_acled_district_month  # noqa: E402  ACLED features
-from somdisp.config import INTERIM, OUTPUTS, PROCESSED, RAW  # noqa: E402  standard folders
+from somdisp.config import OUTPUTS, PROCESSED  # noqa: E402  standard folders
 from somdisp.hashing import sha256  # noqa: E402  file fingerprints
 from somdisp.outcome import build_outcome_panel, detection_exposure, load_psmn  # noqa: E402  outcome pipeline
 
@@ -33,8 +32,7 @@ TARGETS = {
     "exposure": OUTPUTS / "adr0002" / "origin_detection_exposure.csv",  # ADR-0002 detection exposure
     "panel": PROCESSED / "outcome_panel.csv",  # outcome panel (ADR-0001/0002/0003)
     "thresholds": PROCESSED / "spike_thresholds.csv",  # spike thresholds (ADR-0003)
-    "acled": INTERIM / "predictors" / "acled_district_month.csv",  # F3 conflict features
-}
+}  # ACLED removed on 2026-12-09: the October table double-counted events (fixed in somdisp.acled; see docs/16)
 
 
 def compare(name: str, new_csv: Path, frozen_csv: Path) -> bool:  # byte check, then numeric check
@@ -71,9 +69,6 @@ def main() -> int:  # rebuild, write to scratch, compare
     panel, th = build_outcome_panel(df, expo)  # outcome panel and spike thresholds
     panel.to_csv(out / "outcome_panel.csv", index=False)  # write rebuilt panel
     th.to_csv(out / "spike_thresholds.csv", index=False)  # write rebuilt thresholds
-    keys = sorted(set(panel["district"]))  # district keys of the outcome universe
-    acled = build_acled_district_month(RAW / "ACLED" / "ACLED Data_2026-04-28.csv", keys, "2026-03")  # ACLED
-    acled.to_csv(out / "acled_district_month.csv", index=False)  # write rebuilt ACLED table
 
     ok = all(compare(n, out / f.name, f) for n, f in TARGETS.items())  # compare all four tables
     print("D1 verification:", "PASSED - the package reproduces the frozen results" if ok else "FAILED")  # verdict

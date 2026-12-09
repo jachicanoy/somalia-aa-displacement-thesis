@@ -1,6 +1,8 @@
 # Diccionario — `data/interim/predictors/acled_district_month.csv`
 
-Familia F3 (conflicto, ADR-0004). Extracción ACLED del 2026-04-28; meses 2015-01 → 2026-03 (último mes completo).
+Familia F3 (conflicto, ADR-0004). Extracción ACLED del **2026-12-09**; meses 2015-01 → 2026-11 (último mes completo). Eventos **sin duplicados**
+(`event_id_cnty`): la tabla de octubre, construida con la extracción de abril, contaba dos veces la mayoría de los eventos
+(archivada como `acled_district_month_2026-10_DUPLICATED.csv`).
 Generado por `somdisp.acled.build_acled_district_month`.
 
 | Columna | Definición |

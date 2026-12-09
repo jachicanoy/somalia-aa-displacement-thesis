@@ -53,3 +53,6 @@ docs/bibliografia/**
 
 # D1 verification scratch tables (rebuilt copies of frozen data)
 outputs/d1_verify/
+
+# D2 audit outputs (derived tables)
+outputs/d2_*/

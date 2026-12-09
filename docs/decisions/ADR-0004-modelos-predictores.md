@@ -188,3 +188,19 @@ Salidas: `data/interim/predictors/fewsnet_classification_district_report.csv` (s
   API es incoherente y no se usa). Zona dominante por superficie: 54 distritos pastorales, 19 agropastorales, 2
   ribereños, 1 urbano (Banadir). Esta tabla permite aplicar la agrupación por zona de los umbrales de pico prevista en
   el ADR-0003 para distritos con < 48 meses observados (todos fuera de S2); no se aplica sin decisión del doctorando.
+
+## Nota de implementación 4 (2026-12-09) — ERA5-Land, NDVI, ACLED y PSMN nuevos
+
+- **ERA5-Land y NDVI** (descarga del doctorando vía GEE): rejilla completa 76 distritos, sin nulos; ERA5-Land 1981-01 →
+  2026-11, NDVI 2000-02 → 2026-11. Humedad del suelo ponderada por espesor (0–28 y 0–100 cm, como pide la enmienda 1).
+  Disponibilidad: mes + 2 (el 2026-12-09 ya estaba noviembre en ambas colecciones).
+- **ACLED: error de duplicación corregido.** La extracción de abril repite la mayoría de las filas de Somalia (75.445
+  filas, 39.583 eventos únicos) y la tabla de octubre contaba eventos y víctimas casi dos veces (74.699 eventos frente a
+  39.172). Ningún modelo la había usado. `somdisp.acled` elimina duplicados por `event_id_cnty` (prueba incluida) y la
+  tabla se reconstruye con la **extracción del 2026-12-09** (2015-01 → 2026-11), que cubre V2 y el inicio de V3.
+  Revisión abril→diciembre en 2015-01 → 2026-03: 18 eventos eliminados, 8 añadidos, 3 cambios de víctimas, 17 de tipo y
+  **79 de distrito** (`outputs/d2_acled/revision_apr_vs_dec.csv`).
+- **PSMN (exportación del 2026-12-09):** 2016-01 → 2026-10, mismas columnas. Frente a la congelada solo cambian 3 meses
+  (2025-11 +0,16 %, 2026-05 +0,94 %, 2026-08 +1,00 %): revisiones pequeñas y recientes. El último mes disponible el
+  2026-12-09 era octubre, coherente con L = 2. La exportación congelada de octubre sigue siendo la de V2; la nueva se guarda
+  como versión para V3 (`outputs/d2_psmn/`).
