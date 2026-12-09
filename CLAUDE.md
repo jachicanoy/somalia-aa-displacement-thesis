@@ -19,6 +19,9 @@ This project starts from scratch (October 2026). No earlier analysis or result i
    `docs/06_PREREGISTRATION.md` before any model is fitted; the test set is not explored until then.
 6. **A negative result is a valid result.**
 7. **Ask, don't assume,** when a fact, path or decision is ambiguous.
+8. **Alignment check before every step.** Before executing any requested task (analysis, document, data request,
+   email), state explicitly which thesis objective/question it serves (`docs/00_PROJECT_CHARTER.md`), its
+   prerequisites and risks, and wait for the author's confirmation.
 
 ## 2. Reproducibility
 
@@ -34,6 +37,9 @@ This project starts from scratch (October 2026). No earlier analysis or result i
 - Python ≥3.11, package `src/somdisp`, scripts `scripts/`, tests `tests/` (pytest).
 - Data never goes to git; only `data/MANIFEST.sha256` and data dictionaries do.
 - Small commits, one concern each. Never commit secrets, raw data or `~$` lock files.
+- `data/raw` holds original downloads only. Exploration code goes in `scripts/exploration/` (outputs in
+  `outputs/exploration/`). `legacy/` holds pre-restart material: never use or cite it.
+- In `thesis/`, mark unverified figures/attributions `[VERIFICAR]` and doubtful references `[SOSPECHOSA]`.
 
 ## 4. Writing standards
 
