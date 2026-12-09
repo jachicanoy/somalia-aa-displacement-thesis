@@ -213,18 +213,39 @@ Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementaci
 3. **Revista para el artículo P1**, con su indexación verificada.
 4. **Dos congresos internacionales** para presentar la medición y el diseño de evaluación.
 
-# Anexo. Productos y evidencias {.unnumbered}
+# Anexo. Documentos para revisión, datos y código {.unnumbered}
 
-: Tabla A1. Productos del periodo y su ubicación en el repositorio del proyecto.
+Los documentos de gobierno del proyecto se entregan en Word en la carpeta `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12`. Cada archivo indica en su primera página la ruta de su fuente en Markdown y el commit del repositorio del que procede. Los datos no se versionan en git; se indica su ruta en el equipo del doctorando.
 
-| Producto | Ubicación |
+: Tabla A1. Documentos para revisión (Word), por orden de prioridad.
+
+| Documento | Archivo |
 |---|---|
-| Estado del arte y bibliografía clasificada | `docs/13_ESTADO_ARTE_2026-12.md` |
-| Registro de fuentes verificadas | `docs/02_VERIFIED_SOURCES.md` (§A3 y §B2) |
-| Consolidación del código (D1) | `docs/14_D1_CONSOLIDACION_PIPELINE.md`, `src/somdisp/`, `tests/` |
-| Notas de implementación de predictores (D2) | `docs/decisions/ADR-0004-modelos-predictores.md` (notas 2–6) |
-| Matriz de diseño (D3) | `docs/16_D3_MATRIZ_DISENO.md`, `data/processed/design_matrix_asof.csv` |
-| Pre-registro (D4) | `docs/06_PREREGISTRATION.md` |
-| Diccionarios de datos y manifiesto | `data/dictionaries/`, `data/MANIFEST.sha256` |
-| Guía de descargas manuales | `docs/15_DESCARGAS_MANUALES.md` |
-| Estado del proyecto | `docs/01_STATUS.md` |
+| Pre-registro (D4) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\06_PREREGISTRATION.docx` |
+| ADR-0001 · Variable respuesta | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0001-variable-respuesta.docx` |
+| ADR-0002 · Regla de ceros y distritos | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0002-cobertura-ceros-distritos.docx` |
+| ADR-0003 · Horizonte, validación y métricas | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0003-horizonte-validacion.docx` |
+| ADR-0004 · Modelos y predictores (notas 2–6) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0004-modelos-predictores.docx` |
+| Guion de la reunión del 10 de diciembre | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\17_REUNION_DIRECCION_2026-12-10.docx` |
+| Estado del arte y bibliografía clasificada | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\13_ESTADO_ARTE_2026-12.docx` |
+| Matriz de diseño (D3) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\16_D3_MATRIZ_DISENO.docx` |
+| Consolidación del código (D1) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\14_D1_CONSOLIDACION_PIPELINE.docx` |
+| Registro de fuentes verificadas | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\02_VERIFIED_SOURCES.docx` |
+
+: Tabla A2. Datos, código y otros productos.
+
+| Producto | Ruta |
+|---|---|
+| Matriz de diseño (76 distritos × 108 orígenes, 58 predictores) | `C:\ULoyola_PhD_Thesis\data\processed\design_matrix_asof.csv` |
+| Predictores por distrito y mes (tablas intermedias) | `C:\ULoyola_PhD_Thesis\data\interim\predictors\` |
+| Datos originales descargados (solo lectura) | `C:\ULoyola_PhD_Thesis\data\raw\` |
+| Huellas digitales de los 110 archivos originales | `C:\ULoyola_PhD_Thesis\data\MANIFEST.sha256` |
+| Diccionarios de datos | `C:\ULoyola_PhD_Thesis\data\dictionaries\` |
+| Parámetros del proyecto (semilla, rezagos, climatologías) | `C:\ULoyola_PhD_Thesis\config\config.yaml` |
+| Código del paquete | `C:\ULoyola_PhD_Thesis\src\somdisp\` |
+| Scripts de construcción D1–D3 | `C:\ULoyola_PhD_Thesis\scripts\pipeline\` |
+| Pruebas automáticas (32) | `C:\ULoyola_PhD_Thesis\tests\` |
+| Guía de descargas manuales | `C:\ULoyola_PhD_Thesis\docs\15_DESCARGAS_MANUALES.md` |
+| Estado del proyecto | `C:\ULoyola_PhD_Thesis\docs\01_STATUS.md` |
+| Presentación de la reunión | `C:\ULoyola_PhD_Thesis\thesis\presentaciones\Seguimiento_tesis_Achicanoy_2026-12-10.pptx` |
+| Este informe | `C:\ULoyola_PhD_Thesis\thesis\word\Avances_fase_desarrollo_2026-12.docx` |
