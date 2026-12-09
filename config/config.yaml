@@ -85,7 +85,7 @@ feature_lags:
   ndvi: 2           # MOD13A3, same as above
   acled: 1          # ADR-0003 §1 (weekly releases; single revised vintage = optimistic bound)
   oni: 2            # season ending in month e, published early e+1 (SON-2026 on 2026-12-03)
-  dmi: 3            # HadISST DMI: May-2026 value created 2026-07-25
+  dmi: 2            # DMI from ERSSTv5 (since 2026-12-09): month m published ~3rd of m+1 (Nov-2026 on 2026-12-03)
 climatology:
   chirps: [1981, 2017]
   era5land: [1981, 2017]

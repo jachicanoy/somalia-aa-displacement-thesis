@@ -211,3 +211,10 @@ Implementada en `src/somdisp/features.py` según la lista cerrada de transformac
 controles de leakage en `docs/16_D3_MATRIZ_DISENO.md`. Cortes añadidos a `config.yaml` (`feature_lags`): historia y clima
 t−2, ACLED t−1, ONI t−2, DMI t−3. Omisión declarada: días secos consecutivos (requieren lluvia diaria). DMI: la fuente
 HadISST de NOAA PSL está detenida en mayo de 2026; hay que sustituirla antes de V3.
+
+## Nota de implementación 6 (2026-12-09) — fuente del DMI
+
+La serie DMI de NOAA PSL (HadISST1.1) dejó de actualizarse en mayo de 2026. A petición del doctorando, ENSO e IOD se
+actualizan antes de seguir: ONI hasta SON-2026 (CPC, publicado el 2026-12-03) y DMI recalculado en su totalidad con
+NOAA ERSSTv5 (definición de Saji et al., 1999; anomalías frente a 1981–2017), sin empalmar fuentes. Corte en el origen:
+t−2 (antes t−3). r = 0,82 con la serie anterior en 1981–2026-05.

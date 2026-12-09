@@ -78,3 +78,11 @@ def test_truncation_invariance(inputs, origin, tmp_path):  # the strongest leaka
     cols = [c for c in full.columns if c not in ("oni", "cut_oni")]  # ONI checked separately (season file)
     pd.testing.assert_frame_equal(full[cols], cut[cols], check_dtype=False)  # identical row
     assert (check_no_leakage(full)["violations"] == 0).all()  # and the cutoff check passes
+
+
+@needs_data
+def test_dmi_ersst_agrees_with_hadisst_and_is_current():  # new DMI source: same index, more recent
+    c = pd.read_csv(ROOT / "outputs" / "d3" / "dmi_ersst_vs_hadisst.csv")  # comparison written by d3_update_indices
+    assert c["dmi_ersst"].corr(c["dmi_hadisst"]) > 0.8  # same physical index from two SST products
+    s = pd.read_csv(ROOT / "data" / "interim" / "predictors" / "dmi_ersst_month.csv")  # ERSSTv5 DMI
+    assert s["month"].max() >= "2026-10"  # covers the V3 origins (cutoff t-2)

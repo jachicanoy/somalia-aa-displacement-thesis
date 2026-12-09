@@ -32,7 +32,7 @@ def load_inputs() -> dict:  # every table the matrix needs
             "ndvi": pd.read_csv(PRED / "ndvi_district_month.csv"),  # F1 vegetation
             "acled": pd.read_csv(PRED / "acled_district_month.csv"),  # F3 conflict
             "oni_txt": str(RAW / "CLIMATE_INDICES" / "v2026-12" / "oni.ascii.txt"),  # F2 ENSO
-            "dmi_txt": str(RAW / "CLIMATE_INDICES" / "v2026-12" / "dmi.had.long.data"),  # F2 IOD
+            "dmi_txt": str(PRED / "dmi_ersst_month.csv"),  # F2 IOD (ERSSTv5, scripts/pipeline/d3_update_indices.py)
             "prices": pd.read_csv(PRED / "fsnau_prices_district_month.csv"),  # F4 prices
             "fews": pd.read_csv(PRED / "fewsnet_classification_district_report.csv"),  # F4 classification
             "static": pd.read_csv(PRED / "static_district.csv")}  # F4 static

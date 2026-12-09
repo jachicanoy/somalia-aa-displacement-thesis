@@ -44,7 +44,7 @@ Una fila por distrito × origen (inicio del mes t). Ver `docs/16_D3_MATRIZ_DISEN
 | `nb_ev_s3` | eventos 3 meses, vecinos |
 | `nb_fat_s3` | víctimas 3 meses, vecinos |
 | `oni` | ONI de la estación que termina en el corte |
-| `dmi` | DMI del mes de corte |
+| `dmi` | DMI del mes de corte (ERSSTv5, cajas de Saji et al. 1999, anomalías frente a 1981–2017) |
 | `price_imputed` | cereal imputado con la mediana regional |
 | `cereal_z` | z del log del precio del cereal local |
 | `water_z` | ídem agua |

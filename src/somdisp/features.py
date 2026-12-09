@@ -16,7 +16,8 @@ Families and features
 * F1 observed climate: precipitation sums 1/3/6 (mm), SPI-1/3/6 (gamma, McKee), NDVI z (1, 3), soil moisture z
   0-28 and 0-100 cm (3-month mean), Tmax z (1, 3); neighbour means of spi3, ndvi_z3, sm28_z3, tmax_z3.
   Consecutive dry days (ADR-0004 table) are NOT built: they need daily rainfall (declared omission).
-* F2 forecast-related indices: ONI (season ending at the cutoff) and DMI (month at the cutoff).
+* F2 forecast-related indices: ONI (season ending at the cutoff) and DMI (month at the cutoff; computed from ERSSTv5,
+  see somdisp.climate_indices).
 * F3 conflict (ACLED, cutoff t-1): events and fatalities over 1/3/6 months, battles / violence against civilians /
   explosions over 3 months, neighbour means of 3-month events and fatalities.
 * F4 vulnerability: latest FEWS NET Outlook (CS, ML1, ML2 phase and share in Phase 3+, report age in months);
@@ -194,7 +195,9 @@ def index_features(oni_txt: str, dmi_txt: str) -> dict[str, pd.DataFrame]:  # F2
     centre = o["SEAS"].map({s: i + 1 for i, s in enumerate(seasons)})  # centre month (DJF -> January)
     end = [pd.Period(f"{y}-{c:02d}", "M") + 1 for y, c in zip(o["YR"], centre)]  # last month of the season
     oni = pd.DataFrame({"month": [str(e) for e in end], "oni": o["ANOM"].to_numpy()})  # ONI by end month
-    rows = []  # DMI rows
+    if str(dmi_txt).endswith(".csv"):  # DMI computed from ERSSTv5 (somdisp.climate_indices), the source since 2026-12-09
+        return {"oni": oni.set_index("month"), "dmi": pd.read_csv(dmi_txt).set_index("month")[["dmi"]]}  # two series
+    rows = []  # DMI rows (legacy PSL HadISST text format, kept for comparison)
     for line in open(dmi_txt).read().splitlines()[1:]:  # skip the header line with the year range
         parts = line.split()  # year + 12 values
         if len(parts) != 13 or not parts[0].isdigit():  # footer lines

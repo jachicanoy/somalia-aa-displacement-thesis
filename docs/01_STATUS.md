@@ -147,3 +147,5 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   76 distritos × 108 orígenes (2018-01 → 2026-12), 58 predictores, sin variable objetivo. 0 violaciones de corte en 9
   familias; invariancia por truncamiento comprobada; variables de historia idénticas a B0–B3. ONI actualizado (SON-2026);
   DMI detenido en may-2026 (cubre V2, no V3). Siguiente: D4 (congelar el pre-registro), requiere revisión del doctorando.
+- 2026-12-09: **ENSO e IOD actualizados y D3 recalculado.** ONI hasta SON-2026; DMI recalculado con ERSSTv5 para toda la
+  serie (la fuente HadISST de PSL estaba detenida en may-2026), corte t−2. D3: 0 violaciones; el DMI cubre ya V3.

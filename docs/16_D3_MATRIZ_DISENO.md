@@ -18,7 +18,7 @@ columnas `cut_<familia>` con el mes de corte usado y la bandera `in_S2`. Código
 | CHIRPS, ERA5-Land, NDVI | t−2 | Fechas de publicación medidas |
 | ACLED | t−1 | ADR-0003 §1 (versión única revisada: cota optimista) |
 | ONI | t−2 | SON-2026 publicado el 2026-12-03 |
-| DMI | t−3 | Valor de mayo-2026 creado el 2026-07-25 |
+| DMI | t−2 | Calculado con ERSSTv5 (nov-2026 publicado el 2026-12-03) |
 | Precios FSNAU | mes del precio + 2 | Decisión C |
 | FEWS NET | último Outlook con mes del informe + 2 ≤ t | Decisión C |
 
@@ -52,6 +52,8 @@ columnas `cut_<familia>` con el mes de corte usado y la bandera `in_S2`. Código
 
 ## 6. Pendientes
 
-- **DMI:** la serie HadISST de NOAA PSL no se actualiza desde julio (último dato: mayo de 2026). Cubre V2 (último origen
-  2026-08 con corte t−3 = 2026-05), pero **no V3**. Hay que elegir otra fuente (p. ej., BoM u OISST) antes de V3.
+- **DMI (resuelto el 2026-12-09):** la serie HadISST de NOAA PSL está detenida en mayo de 2026. Se recalcula **toda** la
+  serie con ERSSTv5 de NOAA (cajas de Saji et al., 1999; anomalías frente a 1981–2017; `somdisp.climate_indices`), sin
+  empalmar fuentes. Concordancia con HadISST en 1981–2026-05: r = 0,82 (0,88 desde 2018); la desviación típica es algo
+  mayor (0,44 frente a 0,34). Último dato: nov-2026 (dipolo positivo, +0,66). ONI actualizado hasta SON-2026.
 - Los resúmenes de cobertura están en `outputs/d3/coverage.csv`.
