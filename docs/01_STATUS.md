@@ -143,3 +143,7 @@ guardar cada mes la descarga PSMN. Decisión abierta: usar las proyecciones DTM-
   la extracción de abril); corregido y reconstruido. PSMN: revisiones ≤ 1 % en 3 meses recientes. 27 pruebas en verde.
   Predictores listos en `data/interim/predictors/`: CHIRPS, ERA5-Land, NDVI, ACLED, FEWS NET, precios FSNAU, estáticas.
   Siguiente: D3 (matriz de diseño as-of con anomalías sobre climatologías previas a 2018).
+- 2026-12-09: **D3 completado** (`docs/16_D3_MATRIZ_DISENO.md`). Matriz `data/processed/design_matrix_asof.csv`:
+  76 distritos × 108 orígenes (2018-01 → 2026-12), 58 predictores, sin variable objetivo. 0 violaciones de corte en 9
+  familias; invariancia por truncamiento comprobada; variables de historia idénticas a B0–B3. ONI actualizado (SON-2026);
+  DMI detenido en may-2026 (cubre V2, no V3). Siguiente: D4 (congelar el pre-registro), requiere revisión del doctorando.

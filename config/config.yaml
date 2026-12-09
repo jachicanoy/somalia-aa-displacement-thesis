@@ -74,3 +74,20 @@ prediction:
   requires_predictive_distribution: true
 
 # To be defined (each via ADR): model ladder (ADR-0004)
+
+# D3 (2026-12-09): information cutoff per source = origin - lag (months). Values come from the ADRs and the
+# measured publication dates (ADR-0003 §1; ADR-0004 implementation notes 1-4). FEWS NET reports and FSNAU prices use
+# their own `available_from` column (report/price month + 2).
+feature_lags:
+  outcome: 2        # PSMN export on day 1 of t ends at t-2 (measured 2026-10-03 and 2026-12-09)
+  chirps: 2         # files published 9-26 days after month end
+  era5land: 2       # GEE collection contained Nov-2026 on 2026-12-09 (conservative)
+  ndvi: 2           # MOD13A3, same as above
+  acled: 1          # ADR-0003 §1 (weekly releases; single revised vintage = optimistic bound)
+  oni: 2            # season ending in month e, published early e+1 (SON-2026 on 2026-12-03)
+  dmi: 3            # HadISST DMI: May-2026 value created 2026-07-25
+climatology:
+  chirps: [1981, 2017]
+  era5land: [1981, 2017]
+  ndvi: [2000, 2017]
+features_start_origin: 2018-01   # first origin of the design matrix (training starts 2018-01, ADR-0003)

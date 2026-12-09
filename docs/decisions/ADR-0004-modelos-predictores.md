@@ -204,3 +204,10 @@ Salidas: `data/interim/predictors/fewsnet_classification_district_report.csv` (s
   (2025-11 +0,16 %, 2026-05 +0,94 %, 2026-08 +1,00 %): revisiones pequeñas y recientes. El último mes disponible el
   2026-12-09 era octubre, coherente con L = 2. La exportación congelada de octubre sigue siendo la de V2; la nueva se guarda
   como versión para V3 (`outputs/d2_psmn/`).
+
+## Nota de implementación 5 (2026-12-09) — matriz de diseño (D3)
+
+Implementada en `src/somdisp/features.py` según la lista cerrada de transformaciones; detalle, cortes por familia y
+controles de leakage en `docs/16_D3_MATRIZ_DISENO.md`. Cortes añadidos a `config.yaml` (`feature_lags`): historia y clima
+t−2, ACLED t−1, ONI t−2, DMI t−3. Omisión declarada: días secos consecutivos (requieren lluvia diaria). DMI: la fuente
+HadISST de NOAA PSL está detenida en mayo de 2026; hay que sustituirla antes de V3.

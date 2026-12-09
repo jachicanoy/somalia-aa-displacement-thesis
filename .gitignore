@@ -56,3 +56,4 @@ outputs/d1_verify/
 
 # D2 audit outputs (derived tables)
 outputs/d2_*/
+outputs/d3/
