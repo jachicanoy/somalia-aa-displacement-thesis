@@ -57,3 +57,9 @@ outputs/d1_verify/
 # D2 audit outputs (derived tables)
 outputs/d2_*/
 outputs/d3/
+
+# Unpacked COD-AB boundaries (raw zip is hashed in data/MANIFEST.sha256)
+data/boundaries/
+
+# GEE upload assets (derived; not yet regenerable by script)
+outputs/gee/
