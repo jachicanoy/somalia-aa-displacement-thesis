@@ -4,7 +4,7 @@
 // Output: two CSV files exported to Google Drive (folder somdisp_gee). Nothing here computes anomalies:
 // climatologies (1981-2017 / 2000-2017) and z-scores are computed later in Python with past data only.
 
-var ASSET = 'projects/YOUR_CLOUD_PROJECT/assets/somdisp_districts';  // <-- replace with the path of your uploaded asset
+var ASSET = 'projects/ee-jersoncatalyst/assets/somdisp_districts';  // <-- replace with the path of your uploaded asset
 var districts = ee.FeatureCollection(ASSET).select(['district']);  // 74 polygons (Badhan/Dhahar are added in Python)
 var END = '2026-12-01';  // exclusive end date; the collections stop earlier by themselves
 
