@@ -64,9 +64,9 @@ El trabajo de ACNUR con el Luxembourg Institute of Science and Technology es un 
 
 ## 4.2 Predictores disponibles
 
-: Tabla 4. Familias de predictores (ADR-0004).
+: Tabla 4. Grupos de predictores (ADR-0004; en los documentos del proyecto, «familias»).
 
-| Familia | Variables | Fuente | Datos hasta |
+| Grupo | Variables | Fuente | Datos hasta |
 |---|---|---|---|
 | Historia del desplazamiento | Mismas variables que la referencia B3 | PSMN (ACNUR) | oct-2026 |
 | F1 · Clima observado | SPI-1/3/6, vegetación (NDVI), humedad del suelo, temperatura máxima; media de distritos vecinos | CHIRPS, ERA5-Land, MODIS | oct/nov-2026 |
@@ -102,11 +102,11 @@ El manifiesto de datos originales registra 110 archivos con su huella digital. C
 
 ## 4.4 Matriz de diseño sin fuga de información
 
-La matriz tiene una fila por distrito y mes de origen: 76 distritos y 108 orígenes, de enero de 2018 a diciembre de 2026, con 58 predictores y sin la variable objetivo. Cada familia entra solo con lo que estaba publicado al inicio del mes.
+La matriz tiene una fila por distrito y mes de origen: 76 distritos y 108 orígenes, de enero de 2018 a diciembre de 2026, con 58 predictores y sin la variable objetivo. Cada fuente entra solo con lo que estaba publicado al inicio del mes.
 
 : Tabla 6. Información disponible al inicio del mes t.
 
-| Familia | Corte | Evidencia |
+| Información | Corte | Evidencia |
 |---|---|---|
 | Historia del desplazamiento | t−2 | Exportaciones del PSMN del 3 de octubre y del 9 de diciembre |
 | CHIRPS, ERA5-Land y NDVI | t−2 | Publicación medida: entre 9 y 26 días después de fin de mes |
@@ -117,7 +117,7 @@ La matriz tiene una fila por distrito y mes de origen: 76 distritos y 108 oríge
 
 **Controles superados:**
 
-1. **Corte por familia:** ninguna fila de las nueve familias usa un mes posterior al permitido.
+1. **Corte por fuente:** ninguna fila de las nueve fuentes usa un mes posterior al permitido.
 2. **Invariancia por truncamiento:** al borrar todos los datos posteriores a un origen de desarrollo (junio de 2021) y a uno de prueba (marzo de 2025), la fila de ese origen sale idéntica.
 3. **Concordancia con las referencias:** las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas en octubre. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.
 
@@ -129,7 +129,7 @@ El pre-registro (`docs/06_PREREGISTRATION.md`, versión 0.9) está completo y se
 - **Modelos.** M1 lineal, M2 jerárquico (pendientes de clima y conflicto por sistema de vida) y M3 de árboles potenciados (LightGBM), todos con la misma capa de distribución predictiva que las referencias.
 - **Selección.** Una sola especificación, elegida en el periodo de desarrollo. Si un modelo más simple no se distingue estadísticamente del mejor, se elige el simple. Esa especificación se evalúa una sola vez en el periodo de prueba.
 - **Incertidumbre.** Bootstrap de bloques sobre distritos y meses, con 1.000 réplicas.
-- **Sensibilidades.** Ocho análisis descriptivos, entre ellos la ablación por familias, la latencia de tres meses, otros umbrales de observación y el IPC oficial en lugar de FEWS NET.
+- **Sensibilidades.** Análisis descriptivos, entre ellos la ablación por grupos de predictores, la latencia de tres meses, otros umbrales de observación y el IPC oficial en lugar de FEWS NET.
 - **Interpretación de cada resultado posible**, escrita antes de verlo. Un resultado nulo se reporta tal cual, sin reajustar el modelo.
 
 **Decisiones de construcción que se someten a validación:**
@@ -168,7 +168,7 @@ Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementaci
 | Objetivo | Octubre de 2026 | Diciembre de 2026 | Pendiente |
 |---|---|---|---|
 | 1. Medición | Avanzado | Avanzado; nuevas evidencias de revisión (PSMN, ACLED) | Redactar P1; búsqueda en Scopus y Web of Science |
-| 2. Datos | En curso | **Completado**: todas las familias con fecha de disponibilidad | Mantener las descargas mensuales |
+| 2. Datos | En curso | **Completado**: todos los grupos de predictores con fecha de disponibilidad | Mantener las descargas mensuales |
 | 3. Modelos | Diseño cerrado | Especificaciones y rejillas fijadas en el pre-registro | Ajustar en el periodo de desarrollo (D5) |
 | 4. Evaluación | Diseño cerrado | Prueba jerárquica, métricas y sensibilidades pre-registradas | Evaluación confirmatoria (D6) |
 | 5. Interpretación | No iniciado | Criterios fijados (importancia predictiva, no causal) | Depende de los modelos |
@@ -210,8 +210,6 @@ Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementaci
 
 1. **Visto bueno a los ADR-0001 a 0004:** variable respuesta; regla de ceros y conjunto de 52 distritos; tarea predictiva, validación y métricas; modelos y predictores.
 2. **Visto bueno al pre-registro**, en particular a la regla de selección, a la prueba jerárquica y a las cuatro decisiones de construcción del apartado 4.5.
-3. **Revista para el artículo P1**, con su indexación verificada.
-4. **Dos congresos internacionales** para presentar la medición y el diseño de evaluación.
 
 # Anexo. Documentos para revisión, datos y código {.unnumbered}
 

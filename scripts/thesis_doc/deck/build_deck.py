@@ -60,9 +60,9 @@ notes(cover, [
 # =====================================================================================================  1. PURPOSE
 s = content("Para qué es esta reunión")
 cards = [
-    ("1 · Explicar", "Las cuatro decisiones de diseño que tomé en octubre de 2026 y que no les había presentado: qué se predice, cómo se trata la falta de registros, cómo se evalúa y con qué modelos."),
+    ("1 · Explicar", "Las cuatro decisiones de diseño que he tomado: qué se predice, cómo se trata la falta de registros, cómo se evalúa y con qué modelos."),
     ("2 · Mostrar", "El trabajo de desarrollo que pidieron: código consolidado y probado, datos limpios y actualizados, la tabla de predictores sin fuga de información y el protocolo de evaluación escrito por adelantado."),
-    ("3 · Pedir", "Su visto bueno a las cuatro decisiones y al protocolo, para congelarlo antes de ajustar ningún modelo; y su orientación sobre la revista del primer artículo y dos congresos."),
+    ("3 · Pedir", "Su visto bueno a las cuatro decisiones y al protocolo, para congelarlo antes de ajustar ningún modelo, y sus observaciones sobre cualquier punto que quieran cambiar."),
 ]
 for i, (h, b) in enumerate(cards):
     x = 0.89 + i * 3.93
@@ -76,7 +76,7 @@ notes(s, [
     "Esta reunión tiene tres propósitos.",
     "El primero es explicar. En octubre tomé cuatro decisiones de diseño, que en el proyecto llamo registros de decisión. Definen qué se predice, qué hacer cuando no hay registros, cómo se evalúa y con qué modelos. No se las había presentado, así que les dedico la parte más larga de la reunión.",
     "El segundo es mostrar lo que pidieron: el trabajo de desarrollo. El código está consolidado y probado, los datos están limpios y actualizados, la tabla de predictores está construida sin usar información del futuro y el protocolo de evaluación está escrito antes de ver resultados.",
-    "El tercero es pedir. Necesito su visto bueno a las cuatro decisiones y al protocolo, porque mi intención es congelar el protocolo antes de ajustar cualquier modelo. Y necesito su orientación sobre la revista para el primer artículo y sobre dos congresos, que son requisitos del programa.",
+    "El tercero es pedir. Necesito su visto bueno a las cuatro decisiones y al protocolo, porque mi intención es congelar el protocolo antes de ajustar cualquier modelo. Si quieren cambiar algo, este es el mejor momento, porque después de congelar cualquier cambio queda registrado como una desviación.",
     "Quiero ser claro desde el principio: hoy no hay resultados de modelos. No es un retraso, es parte del método. Primero se fija cómo se va a evaluar, y solo después se mira si los predictores funcionan.",
 ])
 
@@ -174,14 +174,14 @@ for i, (c, t, st) in enumerate(steps):
     text(s, x + 0.15, 4.1, 1.5, 0.5, [{"t": c, "bold": True, "color": MINT if done else ORANGE, "size": 22}])
     text(s, x + 0.15, 4.65, 1.55, 0.85, [{"t": t, "bold": True, "color": WHITE if done else NAVY, "size": 12}], line=1.0)
     text(s, x + 0.15, 5.6, 1.55, 0.35, [{"t": st, "color": LMINT if done else ORANGE, "size": 11, "bold": True}])
-callout(s, 6.2, "D1 a D4 se hicieron el 8 y 9 de diciembre de 2026. Ningún predictor se ha relacionado todavía con el desplazamiento.", size=12)
+callout(s, 6.2, "D1 a D4 se terminaron en noviembre de 2026. Ningún predictor se ha relacionado todavía con el desplazamiento.", size=12)
 notes(s, [
     "[7:30 – 9:30]",
     "Así organizo el trabajo, para que todo sea verificable.",
     "Cada decisión metodológica queda en un registro de decisión: un documento corto con el contexto, las opciones que consideré, la decisión y sus consecuencias. En inglés se llaman ADR, de Architecture Decision Record; es una práctica de ingeniería de software que adapté a la tesis. Hay cuatro, y son el siguiente bloque.",
     "El pre-registro es el protocolo de evaluación escrito antes de ver resultados. Cuando ustedes den el visto bueno, lo congelo con una fecha y cualquier cambio posterior queda registrado como desviación.",
     "Y todo vive en un repositorio con historial: cada cambio tiene fecha y descripción. Los datos no se suben, pero cada archivo original tiene una huella digital que permite detectar cualquier modificación.",
-    "Abajo está la hoja de ruta del desarrollo, en seis pasos. Los cuatro primeros los terminé el 8 y el 9 de diciembre: consolidar el código, actualizar los predictores, construir la tabla de predictores y escribir el pre-registro. El quinto, ajustar los modelos, empieza después de su visto bueno. El sexto es la evaluación final. Insisto en la frase de abajo: todavía no he relacionado ningún predictor con el desplazamiento.",
+    "Abajo está la hoja de ruta del desarrollo, en seis pasos. Los cuatro primeros los terminé a finales de noviembre: consolidar el código, actualizar los predictores, construir la tabla de predictores y escribir el pre-registro. El quinto, ajustar los modelos, empieza después de su visto bueno. El sexto es la evaluación final. Insisto en la frase de abajo: todavía no he relacionado ningún predictor con el desplazamiento.",
 ])
 
 # =====================================================================================================  01 ADRs
@@ -194,7 +194,7 @@ table(s, 0.89, 1.45, [1.55, 3.0, 4.0, 3.0], [
     ["ADR-0001", "¿Qué se predice?", "Personas desplazadas que reporta la red de monitoreo de ACNUR, por distrito de origen y mes", "Serie larga, sin huecos y más completa por origen; útil para actuar donde empieza el desplazamiento"],
     ["ADR-0002", "¿Cuándo un mes sin registros es cero? ¿Qué distritos?", "Cero solo si la red podía detectarlo; 52 distritos con buena detección; resolución mensual", "La red no registra ceros: evita confundir «sin monitoreo» con «sin desplazamiento»"],
     ["ADR-0003", "¿Desde cuándo, a qué plazo, contra qué y con qué métrica?", "Predicción el día 1 de cada mes para el mes siguiente; tres periodos de evaluación; cuatro referencias; dos métricas en orden", "Reproduce lo que se sabría en tiempo real y deja una sola prueba principal"],
-    ["ADR-0004", "¿Con qué información y con qué modelos?", "Cuatro familias de predictores con fecha de publicación; tres modelos de complejidad creciente", "La complejidad debe ser proporcional a unas 3.700 observaciones dependientes"],
+    ["ADR-0004", "¿Con qué información y con qué modelos?", "Cuatro grupos de predictores con fecha de publicación; tres modelos de complejidad creciente", "La complejidad debe ser proporcional a unas 3.700 observaciones dependientes"],
 ], size=11.5, row_h=1.0)
 callout(s, 5.95, "Cada decisión se tomó antes de mirar la relación entre predictores y desplazamiento.", size=12)
 siglas(s, "ADR, registro de decisión (Architecture Decision Record); ACNUR, Alto Comisionado de las Naciones Unidas para los Refugiados.")
@@ -369,7 +369,7 @@ for lab, ya, ma, yb, mb, f, c in bars:
     text(s, X(ya, ma) + 0.1, y + 0.35, X(yb, mb) - X(ya, ma) - 0.2, 0.6, [{"t": lab, "bold": True, "color": c, "size": 11.5}], anchor="m")
 table(s, 0.89, 2.85, [1.9, 3.1, 3.35, 3.2], [
     ["Periodo", "Orígenes de predicción", "Para qué", "Regla"],
-    ["V1 · desarrollo", "Enero de 2020 a diciembre de 2023", "Elegir modelo, familias de predictores y ajustes", "Se reentrena cada mes solo con lo disponible"],
+    ["V1 · desarrollo", "Enero de 2020 a diciembre de 2023", "Elegir modelo, grupos de predictores y ajustes", "Se reentrena cada mes solo con lo disponible"],
     ["V2 · confirmatoria", "Enero de 2024 a agosto de 2026", "La prueba principal de la tesis", "Una sola vez, con el modelo elegido en V1"],
     ["V3 · prospectiva", "Desde septiembre de 2026 (mínimo 12 meses)", "Replicar con datos que aún no existían", "Descarga del PSMN el día 1 de cada mes"]],
     size=11.5, row_h=0.62)
@@ -378,7 +378,7 @@ siglas(s, "V1–V3, periodos de evaluación; PSMN, Protection and Solutions Moni
 notes(s, [
     "[18:30 – 20:00]",
     "La segunda parte de esta decisión son los periodos de evaluación. Hay tres, y no se mezclan.",
-    "V1 es el periodo de desarrollo. Simulo que hago una predicción el primer día de cada mes, desde enero de 2020 hasta diciembre de 2023. En cada mes, el modelo se reentrena solo con lo que estaría disponible ese día, empezando con datos desde 2018. Esto se llama origen móvil con ventana creciente. Aquí es donde se elige el modelo, qué familias de predictores usar y sus ajustes.",
+    "V1 es el periodo de desarrollo. Simulo que hago una predicción el primer día de cada mes, desde enero de 2020 hasta diciembre de 2023. En cada mes, el modelo se reentrena solo con lo que estaría disponible ese día, empezando con datos desde 2018. Esto se llama origen móvil con ventana creciente. Aquí es donde se elige el modelo, qué grupos de predictores usar y sus ajustes.",
     "V2 es la prueba confirmatoria, de enero de 2024 a agosto de 2026. Se usa una sola vez, con el único modelo elegido en V1. Es la prueba principal de la tesis. Quiero ser transparente: de V2 ya miré la cobertura y los totales de desplazamiento, pero nunca su relación con ningún predictor.",
     "V3 es la réplica prospectiva: meses que todavía no existían cuando se congele el protocolo, desde septiembre de 2026. Para eso descargo los datos de la red el primer día de cada mes y guardo cada versión. Necesita al menos doce meses.",
     "Una aclaración de método: nunca mezclo meses al azar para validar, como se hace en otros problemas. Con datos que dependen en el tiempo y en el espacio, eso daría un desempeño artificialmente bueno.",
@@ -461,9 +461,9 @@ notes(s, [
 ])
 
 # ---------------- ADR-0004 families
-s = content("ADR-0004 · Con qué información: cuatro familias")
+s = content("ADR-0004 · Con qué información: cuatro grupos de predictores")
 table(s, 0.89, 1.45, [2.55, 4.0, 2.0], [
-    ["Familia", "Qué mide", "Fuente principal"],
+    ["Grupo", "Qué mide", "Fuente principal"],
     ["F1 · Clima observado", "Déficit de lluvia, vegetación, humedad del suelo y calor", "CHIRPS, ERA5-Land, MODIS"],
     ["F2 · Índices oceánicos", "El Niño y el dipolo del océano Índico, que modulan las lluvias", "NOAA"],
     ["F3 · Conflicto", "Eventos y víctimas por tipo, en el distrito y sus vecinos", "ACLED"],
@@ -476,15 +476,15 @@ text(s, 9.9, y0, 2.4, 4.2, [
     {"t": "Lista cerrada de transformaciones, fijada antes.", "bullet": True, "size": 11},
     {"t": "Conflicto: su aporte es una cota optimista.", "bullet": True, "size": 11},
     {"t": "Las activaciones de acción anticipatoria solo se anotan.", "bullet": True, "size": 11}], line=1.0)
-text(s, 0.89, 4.95, 8.55, 0.7, [{"t": "Una quinta familia, la hidrología de los ríos Juba y Shabelle (SWALIM), queda como exploratoria: depende de que lleguen los datos.", "size": 12, "color": GRAY, "italic": True}], line=1.05)
+text(s, 0.89, 4.95, 8.55, 0.7, [{"t": "Un quinto grupo, la hidrología de los ríos Juba y Shabelle (SWALIM), queda como exploratorio: depende de que lleguen los datos.", "size": 12, "color": GRAY, "italic": True}], line=1.05)
 siglas(s, "CHIRPS, Climate Hazards Group InfraRed Precipitation with Station data; ERA5-Land, reanálisis terrestre del Centro Europeo de Previsiones Meteorológicas a Medio Plazo; MODIS, Moderate Resolution Imaging Spectroradiometer; NOAA, Administración Nacional Oceánica y Atmosférica de EE. UU.; ACLED, Armed Conflict Location & Event Data; FEWS NET, Famine Early Warning Systems Network; FSNAU, Food Security and Nutrition Analysis Unit de la FAO (Organización de las Naciones Unidas para la Alimentación y la Agricultura) en Somalia; SWALIM, Somalia Water and Land Information Management.")
 notes(s, [
     "[25:00 – 26:30]",
-    "La cuarta decisión fija con qué información y con qué modelos. Primero, la información, organizada en cuatro familias.",
-    "La primera familia es el clima observado: déficit de lluvia, estado de la vegetación, humedad del suelo y temperatura. Viene de CHIRPS, que es una estimación de lluvia por satélite y estaciones; de ERA5-Land, el reanálisis del Centro Europeo de Previsiones Meteorológicas a Medio Plazo; y de MODIS, un sensor de satélite que da el índice de vegetación.",
-    "La segunda son dos índices oceánicos: El Niño y el dipolo del océano Índico, que modulan las lluvias en el Cuerno de África. Los publica la NOAA, la agencia oceánica y atmosférica de Estados Unidos.",
-    "La tercera es el conflicto: eventos y víctimas por tipo, en el distrito y en sus vecinos, de la base de datos ACLED, Armed Conflict Location and Event Data.",
-    "La cuarta es la vulnerabilidad: inseguridad alimentaria de la red FEWS NET de alerta temprana contra hambrunas, precios de mercado de FSNAU, la unidad de análisis de seguridad alimentaria y nutrición de la FAO, la Organización de las Naciones Unidas para la Alimentación y la Agricultura, en Somalia, y población y medios de vida.",
+    "La cuarta decisión fija con qué información y con qué modelos. Primero, la información, organizada en cuatro grupos de predictores. Uso la palabra grupo para referirme a un conjunto de variables que miden el mismo proceso; en los documentos del proyecto los llamo «familias».",
+    "El primer grupo es el clima observado: déficit de lluvia, estado de la vegetación, humedad del suelo y temperatura. Viene de CHIRPS, que es una estimación de lluvia por satélite y estaciones; de ERA5-Land, el reanálisis del Centro Europeo de Previsiones Meteorológicas a Medio Plazo; y de MODIS, un sensor de satélite que da el índice de vegetación.",
+    "El segundo son dos índices oceánicos: El Niño y el dipolo del océano Índico, que modulan las lluvias en el Cuerno de África. Los publica la NOAA, la agencia oceánica y atmosférica de Estados Unidos.",
+    "El tercero es el conflicto: eventos y víctimas por tipo, en el distrito y en sus vecinos, de la base de datos ACLED, Armed Conflict Location and Event Data.",
+    "El cuarto es la vulnerabilidad: inseguridad alimentaria de la red FEWS NET de alerta temprana contra hambrunas, precios de mercado de FSNAU, la unidad de análisis de seguridad alimentaria y nutrición de la FAO, la Organización de las Naciones Unidas para la Alimentación y la Agricultura, en Somalia, y población y medios de vida.",
     "A la derecha están las reglas. Cada dato entra con su fecha de publicación, no con la del periodo que describe. Las normales climáticas se calculan con 1981 a 2017, para que nada del periodo de estudio entre en la normalización. La lista de transformaciones se fijó de antemano. Para el conflicto, ACLED solo ofrece una versión revisada a posteriori y no la que existía en tiempo real, así que su aporte se reportará como una cota optimista. Y las activaciones de acción anticipatoria nunca son predictor, solo una anotación.",
     "La hidrología de los ríos, de SWALIM, el sistema de información de agua y tierra de Somalia, queda como exploratoria.",
 ])
@@ -492,7 +492,7 @@ notes(s, [
 # ---------------- ADR-0004 models
 s = content("ADR-0004 · Con qué modelos: tres niveles")
 models = [("M1 · Lineal", NAVY, "La estructura de B3 más un indicador por proceso (lluvia, vegetación, calor, océanos, conflicto, inseguridad alimentaria, precios).",
-           "Pocos parámetros; muestra directamente qué aporta cada familia."),
+           "Pocos parámetros; muestra directamente qué aporta cada grupo."),
           ("M2 · Jerárquico", TEAL, "Como M1, pero el peso del clima y del conflicto puede variar según el sistema de vida: pastoral, agropastoral, ribereño o urbano.",
            "Una sequía puede pesar distinto en zonas pastorales que ribereñas, sin estimar un modelo por distrito."),
           ("M3 · Árboles potenciados", ORANGE, "LightGBM: suma de muchos árboles de decisión pequeños que capturan relaciones no lineales e interacciones, como sequía y conflicto juntos.",
@@ -509,7 +509,7 @@ siglas(s, "M1–M3, modelos candidatos; B3, referencia lineal con historia; Ligh
 notes(s, [
     "[26:30 – 27:30]",
     "Y los modelos. Hay tres, de complejidad creciente, y los explico con más detalle en el bloque del pre-registro.",
-    "M1 es un modelo lineal: toma la misma estructura de B3 y le añade un indicador por cada proceso, como la lluvia, la vegetación, el calor, los índices oceánicos, el conflicto, la inseguridad alimentaria y los precios. Tiene pocos parámetros y muestra directamente qué aporta cada familia.",
+    "M1 es un modelo lineal: toma la misma estructura de B3 y le añade un indicador por cada proceso, como la lluvia, la vegetación, el calor, los índices oceánicos, el conflicto, la inseguridad alimentaria y los precios. Tiene pocos parámetros y muestra directamente qué aporta cada grupo de predictores.",
     "M2 es jerárquico. Es igual que M1, pero permite que el peso del clima y del conflicto cambie según el sistema de vida del distrito: pastoral, agropastoral, ribereño o urbano. La idea es que una sequía puede afectar de forma distinta a un distrito pastoral que a uno ribereño, sin llegar a estimar un modelo por distrito, para lo que no hay datos suficientes.",
     "M3 es LightGBM, siglas de Light Gradient Boosting Machine, un método de árboles de decisión potenciados: suma muchos árboles pequeños y puede capturar relaciones no lineales e interacciones, por ejemplo una sequía que coincide con conflicto. Es el más flexible, y por eso también el que más riesgo tiene de ajustarse al ruido.",
     "Descarté como modelo principal el aprendizaje profundo y las redes espacio-temporales. Con unas 3.700 observaciones que dependen entre sí y pocos episodios de pico, no hay justificación metodológica para ellos.",
@@ -591,7 +591,7 @@ notes(s, [
 
 s = content("D2 · Fuentes de predictores, actualizadas")
 table(s, 0.89, 1.45, [2.35, 4.35, 3.15, 1.7], [
-    ["Familia", "Variables", "Fuente", "Datos hasta"],
+    ["Grupo", "Variables", "Fuente", "Datos hasta"],
     ["Historia", "Las mismas variables que B3", "Red de monitoreo de ACNUR (PSMN)", "oct-2026"],
     ["F1 · Clima", "Índice de precipitación estandarizado a 1, 3 y 6 meses; vegetación; humedad del suelo; temperatura máxima", "CHIRPS; ERA5-Land; MODIS", "oct y nov-2026"],
     ["F2 · Océanos", "Índice de El Niño (ONI) e índice del dipolo del Índico (DMI)", "NOAA: CPC y ERSSTv5", "nov-2026"],
@@ -680,7 +680,7 @@ notes(d, ["[38:00]", "Paso a cómo construí la tabla de predictores sin usar in
 
 s = content("D3 · La tabla de predictores")
 stats = [("76", "distritos (el conjunto completo; S2 es un subconjunto de 52)"), ("108", "meses de origen: enero de 2018 a diciembre de 2026"),
-         ("8.208", "filas: una por distrito y mes de origen"), ("58", "predictores, sin la variable que se predice")]
+         ("8.208", "filas: una por distrito y mes de origen"), ("58", "predictores: 9 de historia y 49 de los cuatro grupos (16, 2, 11 y 20)")]
 for i, (v, l) in enumerate(stats):
     x = 0.89 + i * 2.93
     rect(s, x, 1.45, 2.75, 1.9, fill=WHITE, radius=0.04)
@@ -688,21 +688,21 @@ for i, (v, l) in enumerate(stats):
     text(s, x + 0.18, 2.3, 2.4, 1.0, [{"t": l, "size": 11.5, "color": DARK}], line=1.0)
 y0 = card(s, 0.89, 3.55, 11.55, 2.8, head="Cómo se lee una fila")
 text(s, 1.12, y0, 11.1, 2.1, [
-    {"t": "Una fila es «lo que se sabía de este distrito el día 1 de este mes»: cada familia entra hasta su último mes publicado ese día.", "bullet": True, "size": 12.5},
-    {"t": "Cada fila guarda, por familia, el mes de corte que usó: cualquiera puede comprobarlo.", "bullet": True, "size": 12.5},
+    {"t": "Una fila es «lo que se sabía de este distrito el día 1 de este mes»: cada fuente entra hasta su último mes publicado ese día.", "bullet": True, "size": 12.5},
+    {"t": "Cada fila guarda, por fuente, el mes de corte que usó: cualquiera puede comprobarlo.", "bullet": True, "size": 12.5},
     {"t": "La tabla no contiene la variable respuesta: el desplazamiento se une solo en D5, después de congelar el protocolo.", "bullet": True, "size": 12.5}], line=1.05)
 notes(s, [
     "[38:00 – 39:30]",
     "El paso D3 fue construir la tabla de predictores que usarán los modelos.",
     "Tiene una fila por distrito y por mes de origen: 76 distritos por 108 meses, de enero de 2018 a diciembre de 2026, lo que da 8.208 filas, con 58 predictores. Uso los 76 distritos para poder hacer los análisis de sensibilidad; el conjunto principal, S2, son 52 de ellos.",
-    "La forma de leer una fila es: esto es lo que se sabía de este distrito el primer día de este mes. Cada familia entra solo hasta su último mes publicado ese día.",
-    "Además, cada fila guarda, para cada familia, el mes de corte que usó, así que cualquiera puede comprobar que no hay información del futuro.",
+    "La forma de leer una fila es: esto es lo que se sabía de este distrito el primer día de este mes. Cada fuente entra solo hasta su último mes publicado ese día.",
+    "Además, cada fila guarda, para cada fuente, el mes de corte que usó, así que cualquiera puede comprobar que no hay información del futuro.",
     "Y la tabla no contiene la variable que se predice. El desplazamiento se une a esta tabla solo en el paso D5, después de congelar el protocolo.",
 ])
 
 s = content("Hasta qué mes entra cada fuente el día 1 del mes t")
 table(s, 0.89, 1.45, [3.4, 2.3, 5.85], [
-    ["Familia", "Último mes que entra", "Evidencia"],
+    ["Información", "Último mes que entra", "Evidencia"],
     ["Historia del desplazamiento", "t−2", "Dos descargas de la red de ACNUR, el 3 de octubre y el 9 de diciembre"],
     ["Lluvia, temperatura, humedad, vegetación", "t−2", "Publicación medida: entre 9 y 26 días después de fin de mes"],
     ["Conflicto (ACLED)", "t−1", "Decisión ADR-0003; versión única revisada, interpretada como cota optimista"],
@@ -716,14 +716,14 @@ notes(s, [
     "Esta tabla muestra hasta qué mes entra cada fuente el primer día del mes t, y en qué evidencia me baso.",
     "La historia del desplazamiento entra hasta t menos 2, lo que confirman las dos descargas.",
     "Lluvia, temperatura, humedad del suelo y vegetación también hasta t menos 2. Medí las fechas reales de publicación de los archivos: salen entre 9 y 26 días después de terminar el mes, así que el mes anterior todavía no está disponible el día 1.",
-    "El conflicto entra hasta t menos 1, como fija el registro de decisión ADR-0003. Es la familia más delicada, porque solo existe la versión revisada, y por eso su aporte es una cota optimista.",
+    "El conflicto entra hasta t menos 1, como fija el registro de decisión ADR-0003. Es la fuente más delicada, porque solo existe la versión revisada, y por eso su aporte es una cota optimista.",
     "Los índices oceánicos, hasta t menos 2: los últimos se publicaron el 3 de diciembre.",
     "Para precios e informes de FEWS NET uso una regla conservadora: un dato del mes R se usa desde el mes R más 2. Por ejemplo, el informe de junio de 2019 se publicó el 1 de julio.",
     "Un ejemplo concreto: para predecir el 1 de diciembre de 2026, la lluvia entra hasta octubre y el conflicto hasta noviembre.",
 ])
 
 s = content("Tres controles automáticos")
-ctrl = [("1 · Corte por familia", "Ninguna fila de las nueve familias usa un mes posterior a su corte.", "0 violaciones"),
+ctrl = [("1 · Corte por fuente", "Ninguna fila de las nueve fuentes usa un mes posterior a su corte.", "0 violaciones"),
         ("2 · Prueba de truncamiento", "Se borran todos los datos posteriores a un origen y se reconstruye esa fila. Probado en junio de 2021 (desarrollo) y marzo de 2025 (prueba).", "Fila idéntica"),
         ("3 · Concordancia con las referencias", "Las variables de historia coinciden exactamente con las de B0–B3 congeladas en octubre.", "Coincidencia exacta")]
 for i, (h, b, r) in enumerate(ctrl):
@@ -736,7 +736,7 @@ callout(s, 5.95, "El control 2 es el más exigente: si una fila cambiara al borr
 notes(s, [
     "[41:00 – 42:30]",
     "Para asegurar que no hay fuga de información hice tres controles, que ahora son pruebas automáticas.",
-    "El primero comprueba que ninguna fila de las nueve familias usa un mes posterior a su corte. Resultado: cero violaciones.",
+    "El primero comprueba que ninguna fila de las nueve fuentes de datos usa un mes posterior a su corte. Resultado: cero violaciones.",
     "El segundo es el más exigente. Tomo un mes de origen, borro todos los datos posteriores a ese día y reconstruyo la fila desde cero. Si la fila sale distinta, significa que estaba usando información del futuro. Lo probé con un origen del periodo de desarrollo, junio de 2021, y uno del periodo de prueba, marzo de 2025. En los dos casos la fila sale idéntica.",
     "El tercero comprueba que las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas en octubre. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.",
 ])
@@ -804,7 +804,7 @@ notes(s, [
 ])
 
 s = content("Cómo se elige el modelo: una sola especificación")
-flow = [("75 candidatos", "3 modelos × sus ajustes (15) × 5 conjuntos de familias: todas, o quitando una (sin F1, F2, F3 o F4)", NAVY),
+flow = [("75 candidatos", "15 variantes de modelo (1 de M1, 2 de M2 y 12 de M3) × 5 conjuntos de predictores: los cuatro grupos, o quitando uno (F1, F2, F3 o F4)", NAVY),
         ("Evaluación en V1", "Habilidad frente a B3 en el periodo de desarrollo, con predicción mes a mes", TEAL),
         ("Regla de sencillez", "Si un candidato más simple no se distingue del mejor, gana el simple: M1 antes que M2 y M2 antes que M3", GREEN),
         ("Una especificación", "Se evalúa en V2 una sola vez. El resultado se reporta sea cual sea", ORANGE)]
@@ -818,16 +818,16 @@ for i, (h, b, c) in enumerate(flow):
         a.fill.solid(); a.fill.fore_color.rgb = rgb(GRAY); a.line.fill.background()
 y0 = card(s, 0.89, 5.05, 11.55, 1.3, head=None)
 text(s, 1.12, 5.15, 11.1, 1.1, [
-    {"runs": [("Ablación: ", {"bold": True, "color": NAVY}), ("quitar una familia y ver cuánto empeora el modelo. Indica qué familia aporta, siempre como importancia predictiva, nunca como causa.", {})], "size": 12.5}], anchor="m", line=1.05)
-siglas(s, "V1, periodo de desarrollo; V2, periodo confirmatorio; B3, referencia lineal; F1–F4, familias de predictores; M1–M3, modelos.")
+    {"runs": [("Ablación: ", {"bold": True, "color": NAVY}), ("quitar un grupo de predictores y ver cuánto empeora el modelo. Indica qué grupo aporta, siempre como importancia predictiva, nunca como causa.", {})], "size": 12.5}], anchor="m", line=1.05)
+siglas(s, "V1, periodo de desarrollo; V2, periodo confirmatorio; B3, referencia lineal; F1–F4, grupos de predictores; M1–M3, modelos.")
 notes(s, [
     "[47:30 – 49:00]",
     "Esta es quizá la regla más importante del protocolo: cómo se elige el modelo.",
-    "Hay 75 candidatos. Salen de multiplicar los tres modelos con sus ajustes, que son quince variantes, por cinco conjuntos de predictores: todas las familias, o todas menos una.",
+    "Hay 75 candidatos. Salen de multiplicar quince variantes de modelo, una de M1, dos de M2 y doce de M3, por cinco conjuntos de predictores: los cuatro grupos, o todos menos uno.",
     "Cada candidato se evalúa en el periodo de desarrollo, V1, simulando la predicción mes a mes, y se mide su habilidad frente a B3.",
-    "Luego se aplica una regla de sencillez: si un candidato más simple no se distingue estadísticamente del mejor, se elige el simple. M1 va antes que M2, y M2 antes que M3; y dentro de cada uno, el que tenga menos familias.",
+    "Luego se aplica una regla de sencillez: si un candidato más simple no se distingue estadísticamente del mejor, se elige el simple. M1 va antes que M2, y M2 antes que M3; y dentro de cada uno, el que use menos grupos de predictores.",
     "El resultado es una sola especificación, que se evalúa en el periodo de prueba una sola vez. Y su resultado se reporta sea cual sea. No hay segunda oportunidad.",
-    "Abajo explico un término que aparece mucho: ablación. Consiste en quitar una familia de predictores y ver cuánto empeora el modelo. Indica qué familia aporta información, pero siempre como importancia predictiva, nunca como causa.",
+    "Abajo explico un término que aparece mucho: ablación. Consiste en quitar un grupo de predictores y ver cuánto empeora el modelo. Indica qué grupo aporta información, pero siempre como importancia predictiva, nunca como causa.",
 ])
 
 s = content("Decisiones de construcción que someto a su validación")
@@ -857,7 +857,7 @@ notes(s, [
 s = content("Análisis de sensibilidad y lectura de cada resultado posible")
 y0 = card(s, 0.89, 1.45, 4.6, 4.9, head="Sensibilidades (descriptivas)")
 text(s, 1.12, y0, 4.15, 4.2, [
-    {"t": "Quitar cada familia, con el conflicto como cota optimista.", "bullet": True, "size": 11.5},
+    {"t": "Quitar cada grupo de predictores, con el conflicto como cota optimista.", "bullet": True, "size": 11.5},
     {"t": "Latencia de tres meses en lugar de dos.", "bullet": True, "size": 11.5},
     {"t": "Umbral de detección 0,6 y 0,9; conjuntos de 76 y de 32 distritos.", "bullet": True, "size": 11.5},
     {"t": "Clasificación oficial de la CIF en lugar de la de FEWS NET.", "bullet": True, "size": 11.5},
@@ -874,7 +874,7 @@ siglas(s, "CIF, Clasificación Integrada de las Fases de la Seguridad Alimentari
 notes(s, [
     "[50:30 – 51:30]",
     "Por último, el protocolo fija análisis de sensibilidad y cómo se interpretará cada resultado.",
-    "Las sensibilidades son descriptivas, no confirmatorias: quitar cada familia de predictores; suponer una latencia de tres meses en lugar de dos; cambiar el umbral de detección y el conjunto de distritos; usar la clasificación oficial de la CIF en lugar de la de FEWS NET; asignar de otra forma el distrito de Badhan, que no tiene polígono propio en los límites oficiales; y anotar las activaciones de acción anticipatoria.",
+    "Las sensibilidades son descriptivas, no confirmatorias: quitar cada grupo de predictores; suponer una latencia de tres meses en lugar de dos; cambiar el umbral de detección y el conjunto de distritos; usar la clasificación oficial de la CIF en lugar de la de FEWS NET; asignar de otra forma el distrito de Badhan, que no tiene polígono propio en los límites oficiales; y anotar las activaciones de acción anticipatoria.",
     "A la derecha, la interpretación de cada resultado posible, escrita antes de verlo. Si las dos hipótesis se cumplen, los predictores añaden capacidad, también para los picos, y habrá que evaluar su utilidad con umbrales y costes. Si solo se cumple la primera, mejoran el nivel medio pero no anticipan picos, lo que limita su uso para disparadores.",
     "Si la primera es nula o negativa, la conclusión es que, con la información disponible en tiempo real y este instrumento de medición, los predictores no mejoran a la historia. Se reporta tal cual y no se reajusta el modelo.",
     "Y si el periodo de prueba y el prospectivo no coinciden, se reporta la discrepancia, teniendo en cuenta que el prospectivo tiene solo doce meses y cae en un año de El Niño.",
@@ -892,18 +892,18 @@ table(s, 0.89, 1.45, [7.4, 2.35, 1.8], [
     ["Visto bueno al ADR-0003: momento, horizonte, periodos, referencias y métricas", "Dirección", "Pendiente"],
     ["Visto bueno al ADR-0004: predictores y modelos", "Dirección", "Pendiente"],
     ["Visto bueno al pre-registro, incluidas las cuatro decisiones de construcción", "Dirección", "Pendiente"],
-    ["Revista indexada en el JCR para el artículo P1 (medición)", "Dirección y doctorando", "Pendiente"],
-    ["Dos congresos internacionales", "Dirección y doctorando", "Pendiente"],
     ["Congelar el pre-registro con fecha y etiqueta en el repositorio", "Doctorando", "Tras esta reunión"]],
-    size=11.5, row_h=0.47,
-    colors={(r, 2): ORANGE for r in range(1, 8)} | {(8, 2): TEAL})
-text(s, 0.89, 5.95, 11.55, 0.4, [{"t": "Requisitos del programa (Documento de Actividades del Doctorando, situación de octubre): artículo JCR, 0 de 300 horas; congresos, 0 de 100; formación, 469 de 600.", "size": 11.5, "color": GRAY}])
-siglas(s, "ADR, registro de decisión; JCR, Journal Citation Reports; P1, primer artículo.")
+    size=12, row_h=0.5,
+    colors={(r, 2): ORANGE for r in range(1, 6)} | {(6, 2): TEAL})
+y0 = card(s, 0.89, 5.3, 11.55, 1.05, head=None)
+text(s, 1.12, 5.35, 11.1, 0.95, [{"runs": [("Para cada punto: ", {"bold": True, "color": NAVY}), ("aprobado, aprobado con cambios (se incorporan antes de congelar) o no aprobado (se discute una alternativa). No es un aval de resultados: todavía no los hay.", {})], "size": 12.5}], anchor="m", line=1.05)
+siglas(s, "ADR, registro de decisión.")
 notes(s, [
     "[51:30 – 53:30]",
     "Estas son las decisiones que les pido.",
     "Las cinco primeras son vistos buenos: a los cuatro registros de decisión que acabamos de ver y al pre-registro, incluidas las cuatro decisiones de construcción. Si tienen observaciones a cualquiera, las incorporo antes de congelar, y así no tendré que registrarlas como desviaciones después.",
-    "Las dos siguientes son requisitos del programa. Necesito elegir con ustedes una revista indexada en el Journal Citation Reports para el primer artículo, el de medición, y dos congresos internacionales. Según el Documento de Actividades del Doctorando, en octubre tenía cero de trescientas horas en el artículo, cero de cien en congresos y 469 de 600 en formación.",
+    "Para cada punto espero una de tres respuestas: aprobado; aprobado con cambios, que incorporo antes de congelar; o no aprobado, y entonces discutimos una alternativa. Quiero subrayar que el visto bueno no es un aval de resultados, porque todavía no los hay. Es el acuerdo de que el diseño es defendible y de que, desde la congelación, cualquier cambio se trata como una desviación.",
+    "Si prefieren revisarlo con calma, les pediría una fecha para enviarme sus observaciones, por ejemplo una semana, y congelo después.",
     "La última es mía: congelar el pre-registro con fecha y una etiqueta en el repositorio, en cuanto incorpore sus observaciones.",
 ])
 
@@ -931,27 +931,14 @@ notes(s, [
     "Un riesgo que quiero mencionar: el trabajo de ACNUR con el instituto luxemburgués usa el mismo dato. Por eso conviene avanzar con el primer artículo cuanto antes.",
 ])
 
-s = content("Preguntas y documentos de referencia")
-rect(s, 0.89, 1.45, 4.3, 4.9, fill=NAVY, line=None, radius=0.04)
-text(s, 1.15, 1.6, 3.8, 1.0, [{"t": "¿Preguntas?", "bold": True, "color": MINT, "size": 34}], anchor="m")
-text(s, 1.15, 2.75, 3.8, 3.4, [{"t": "Repositorio privado en GitHub:", "bold": True, "color": WHITE, "size": 12},
-                               {"t": "github.com/jachicanoy/somalia-aa-displacement-thesis", "color": LMINT, "size": 11.5, "after": 12},
-                               {"t": "Carpeta local del proyecto:", "bold": True, "color": WHITE, "size": 12},
-                               {"t": "C:\\ULoyola_PhD_Thesis", "color": LMINT, "size": 11.5}], line=1.05)
-W = "C:\\ULoyola_PhD_Thesis\\thesis\\word\\"
-table(s, 5.4, 1.45, [2.45, 4.59], [
-    ["Documento (Word)", "Ruta"],
-    ["Informe de avances", W + "Avances_fase_desarrollo_2026-12.docx"],
-    ["Pre-registro", W + "revision_direccion_2026-12\\06_PREREGISTRATION.docx"],
-    ["ADR-0001 a ADR-0004", W + "revision_direccion_2026-12\\ADR-000*.docx"],
-    ["Estado del arte", W + "revision_direccion_2026-12\\13_ESTADO_ARTE_2026-12.docx"],
-    ["Tabla de predictores (datos)", "C:\\ULoyola_PhD_Thesis\\data\\processed\\design_matrix_asof.csv"]],
-    size=10, row_h=0.7)
-siglas(s, "ADR, registro de decisión.")
+s = content("Preguntas")
+rect(s, 0.89, 1.45, 11.55, 4.9, fill=NAVY, line=None, radius=0.03)
+text(s, 0.89, 2.3, 11.55, 1.6, [{"t": "¿Preguntas?", "bold": True, "color": MINT, "size": 54, "align": "c"}], anchor="m")
+text(s, 2.0, 4.0, 9.33, 1.2, [{"t": "Gracias. Sus observaciones sobre los registros de decisión y el pre-registro se incorporan antes de congelar.", "color": WHITE, "size": 16, "align": "c"}], anchor="t", line=1.1)
 notes(s, [
     "[55:00 – 60:00]",
     "Con esto termino. Muchas gracias por la atención.",
-    "A la derecha están las rutas de los documentos que les compartí en Word: el informe de avances, el pre-registro, los cuatro registros de decisión y el estado del arte. El repositorio es privado; si quieren acceso al código, los añado como colaboradores.",
+    "Les compartí en Word el informe de avances, el pre-registro, los cuatro registros de decisión y el estado del arte, para que puedan revisarlos con calma.",
     "Quedo atento a sus preguntas y observaciones, sobre todo a las que afecten a los registros de decisión y al pre-registro, porque son las que necesito incorporar antes de congelar.",
 ])
 
@@ -975,7 +962,6 @@ gl1 = [["Sigla", "Significado"],
        ["FSNAU", "Food Security and Nutrition Analysis Unit de la FAO en Somalia"]]
 gl2 = [["Sigla", "Significado"],
        ["HDX", "Humanitarian Data Exchange: plataforma de datos de OCHA"],
-       ["JCR", "Journal Citation Reports: índice de revistas con factor de impacto"],
        ["LightGBM", "Light Gradient Boosting Machine: árboles de decisión potenciados"],
        ["LIST", "Luxembourg Institute of Science and Technology"],
        ["MAE", "Mean absolute error: error absoluto medio"],
@@ -997,7 +983,7 @@ table(s, 0.89, 1.45, [2.0, 9.55], [
     ["Código", "Significado"],
     ["B0, B1, B2, B3", "Referencias: persistencia, media estacional, media del distrito y modelo lineal con historia"],
     ["D1 a D6", "Pasos del desarrollo: código, predictores, tabla de predictores, pre-registro, ajuste y evaluación"],
-    ["F1 a F4", "Familias de predictores: clima observado, índices oceánicos, conflicto y vulnerabilidad"],
+    ["F1 a F4", "Grupos de predictores: clima observado, índices oceánicos, conflicto y vulnerabilidad (en los documentos del proyecto, «familias»)"],
     ["H1, H2", "Hipótesis: mejora del error frente a B3; mejor anticipación de picos frente a B2"],
     ["h", "Horizonte: meses desde el último dato conocido (h = 2, el mes siguiente al de la predicción)"],
     ["M1, M2, M3", "Modelos: lineal, jerárquico por sistema de vida y LightGBM"],
