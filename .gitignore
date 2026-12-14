@@ -63,3 +63,7 @@ data/boundaries/
 
 # GEE upload assets (derived; not yet regenerable by script)
 outputs/gee/
+
+# Local working files (not part of the project)
+Claude outputs/
+doctoral_thesis_project_instructions.md

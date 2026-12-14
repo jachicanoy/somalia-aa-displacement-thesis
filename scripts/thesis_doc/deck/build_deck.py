@@ -53,7 +53,7 @@ for sh in cover.shapes:
 notes(cover, [
     "[0:00 – 1:00]",
     "Buenos días y gracias por el tiempo.",
-    "En la reunión anterior no presenté resultados ni decisiones. Me pidieron dejar el diseño y concentrarme en el desarrollo, empezando por limpiar los datos. Hoy quiero hacer dos cosas: explicar desde el principio las decisiones de diseño que tomé en octubre, que ustedes todavía no conocen, y mostrar el trabajo de desarrollo de estas semanas.",
+    "En la reunión anterior me pidieron concentrarme en el desarrollo, empezando por limpiar los datos. Hoy quiero hacer dos cosas: explicar desde el principio las decisiones de diseño de la tesis y mostrar el trabajo de desarrollo.",
     "La presentación dura unos cincuenta y cinco minutos. Explico cada sigla y cada código la primera vez que aparece, y al final hay un glosario. Si algo no queda claro, interrúmpanme en cualquier momento.",
 ])
 
@@ -74,7 +74,7 @@ callout(s, 5.75, "Todavía no hay resultados de modelos, y es deliberado: primer
 notes(s, [
     "[1:00 – 2:30]",
     "Esta reunión tiene tres propósitos.",
-    "El primero es explicar. En octubre tomé cuatro decisiones de diseño, que en el proyecto llamo registros de decisión. Definen qué se predice, qué hacer cuando no hay registros, cómo se evalúa y con qué modelos. No se las había presentado, así que les dedico la parte más larga de la reunión.",
+    "El primero es explicar. La tesis se apoya en cuatro decisiones de diseño, que en el proyecto llamo registros de decisión. Definen qué se predice, qué hacer cuando no hay registros, cómo se evalúa y con qué modelos. Como todo lo demás depende de ellas, les dedico la parte más larga de la reunión.",
     "El segundo es mostrar lo que pidieron: el trabajo de desarrollo. El código está consolidado y probado, los datos están limpios y actualizados, la tabla de predictores está construida sin usar información del futuro y el protocolo de evaluación está escrito antes de ver resultados.",
     "El tercero es pedir. Necesito su visto bueno a las cuatro decisiones y al protocolo, porque mi intención es congelar el protocolo antes de ajustar cualquier modelo. Si quieren cambiar algo, este es el mejor momento, porque después de congelar cualquier cambio queda registrado como una desviación.",
     "Quiero ser claro desde el principio: hoy no hay resultados de modelos. No es un retraso, es parte del método. Primero se fija cómo se va a evaluar, y solo después se mira si los predictores funcionan.",
@@ -174,19 +174,19 @@ for i, (c, t, st) in enumerate(steps):
     text(s, x + 0.15, 4.1, 1.5, 0.5, [{"t": c, "bold": True, "color": MINT if done else ORANGE, "size": 22}])
     text(s, x + 0.15, 4.65, 1.55, 0.85, [{"t": t, "bold": True, "color": WHITE if done else NAVY, "size": 12}], line=1.0)
     text(s, x + 0.15, 5.6, 1.55, 0.35, [{"t": st, "color": LMINT if done else ORANGE, "size": 11, "bold": True}])
-callout(s, 6.2, "D1 a D4 se terminaron en noviembre de 2026. Ningún predictor se ha relacionado todavía con el desplazamiento.", size=12)
+callout(s, 6.2, "D1 a D4 están completados. Ningún predictor se ha relacionado todavía con el desplazamiento.", size=12)
 notes(s, [
     "[7:30 – 9:30]",
     "Así organizo el trabajo, para que todo sea verificable.",
     "Cada decisión metodológica queda en un registro de decisión: un documento corto con el contexto, las opciones que consideré, la decisión y sus consecuencias. En inglés se llaman ADR, de Architecture Decision Record; es una práctica de ingeniería de software que adapté a la tesis. Hay cuatro, y son el siguiente bloque.",
     "El pre-registro es el protocolo de evaluación escrito antes de ver resultados. Cuando ustedes den el visto bueno, lo congelo con una fecha y cualquier cambio posterior queda registrado como desviación.",
     "Y todo vive en un repositorio con historial: cada cambio tiene fecha y descripción. Los datos no se suben, pero cada archivo original tiene una huella digital que permite detectar cualquier modificación.",
-    "Abajo está la hoja de ruta del desarrollo, en seis pasos. Los cuatro primeros los terminé a finales de noviembre: consolidar el código, actualizar los predictores, construir la tabla de predictores y escribir el pre-registro. El quinto, ajustar los modelos, empieza después de su visto bueno. El sexto es la evaluación final. Insisto en la frase de abajo: todavía no he relacionado ningún predictor con el desplazamiento.",
+    "Abajo está la hoja de ruta del desarrollo, en seis pasos. Los cuatro primeros están completados: consolidar el código, actualizar los predictores, construir la tabla de predictores y escribir el pre-registro. El quinto, ajustar los modelos, empieza después de su visto bueno. El sexto es la evaluación final. Insisto en la frase de abajo: todavía no he relacionado ningún predictor con el desplazamiento.",
 ])
 
 # =====================================================================================================  01 ADRs
-d = divider("01", "Las cuatro decisiones de diseño", "Registros de decisión ADR-0001 a ADR-0004, de octubre de 2026, pendientes de su visto bueno")
-notes(d, ["[9:30]", "Paso al bloque central: las cuatro decisiones de diseño. Las tomé en octubre de 2026, antes de construir ningún predictor, y siguen pendientes de su visto bueno."])
+d = divider("01", "Las cuatro decisiones de diseño", "Registros de decisión ADR-0001 a ADR-0004, pendientes de su visto bueno")
+notes(d, ["[9:30]", "Paso al bloque central: las cuatro decisiones de diseño. Las hice antes de construir ningún predictor, y siguen pendientes de su visto bueno."])
 
 s = content("Las cuatro decisiones en una página")
 table(s, 0.89, 1.45, [1.55, 3.0, 4.0, 3.0], [
@@ -229,7 +229,7 @@ siglas(s, "PRMN, Protection and Return Monitoring Network; PSMN, Protection and 
 notes(s, [
     "[11:00 – 12:30]",
     "La primera decisión es qué se predice, y de ella depende todo lo demás.",
-    "La variable es el número de personas que la red de monitoreo de ACNUR registra como desplazadas desde un distrito en un mes, sumando todos los motivos y todos los destinos. La red se llamaba PRMN, Protection and Return Monitoring Network, y hoy se llama PSMN, Protection and Solutions Monitoring Network. Uso la exportación de su panel público, de enero de 2016 a agosto de 2026, en una versión congelada el 3 de octubre.",
+    "La variable es el número de personas que la red de monitoreo de ACNUR registra como desplazadas desde un distrito en un mes, sumando todos los motivos y todos los destinos. La red se llamaba PRMN, Protection and Return Monitoring Network, y hoy se llama PSMN, Protection and Solutions Monitoring Network. Uso la exportación de su panel público, de enero de 2016 a agosto de 2026, en una versión congelada que no cambia durante el análisis.",
     "Hay una precisión importante: la red solo cuenta a las personas que llegan a puntos monitoreados. Por eso hablo siempre de desplazamiento reportado por la red, no de desplazamiento total.",
     "A la derecha están las opciones que descarté. La alternativa natural era la matriz de seguimiento del desplazamiento de la OIM, la Organización Internacional para las Migraciones, en concreto su seguimiento de tendencias de emergencia, ETT. Pero empieza en 2023, cubre pocos distritos y no registra ceros, así que la dejo como estudio aparte. La versión pública de la red de ACNUR en HDX, la plataforma de datos de OCHA, termina en 2023 y solo la uso para medir revisiones.",
     "Elegí contar por distrito de origen y no de llegada porque el panel es mucho más completo, como verán en la siguiente diapositiva, y porque para la acción anticipatoria interesa saber dónde empieza el desplazamiento.",
@@ -346,7 +346,7 @@ text(s, 7.03, y0, 5.2, 2.2, [
 notes(s, [
     "[17:00 – 18:30]",
     "La tercera decisión define la tarea predictiva. Es la que más conviene entender bien, así que la explico en cuatro partes. La primera es qué se sabe el día de la predicción.",
-    "La predicción se hace el primer día de cada mes; a ese mes lo llamo t. Ese día, el último mes de desplazamiento publicado es t menos 2. Lo comprobé con dos descargas, el 3 de octubre y el 9 de diciembre: en ambas faltaban los dos últimos meses. El mes t menos 1 todavía no está publicado.",
+    "La predicción se hace el primer día de cada mes; a ese mes lo llamo t. Ese día, el último mes de desplazamiento publicado es t menos 2. Lo comprobé con dos descargas separadas dos meses: en ambas faltaban los dos últimos meses. El mes t menos 1 todavía no está publicado.",
     "El mes que se predice es t más 1, el mes siguiente. Como el horizonte se cuenta desde el último dato conocido, t menos 2, ese mes corresponde a un horizonte de dos meses, h igual a 2. En la práctica, da un mes de margen para actuar.",
     "¿Por qué este horizonte? Porque es coherente con los marcos de acción anticipatoria ante sequía en Somalia, que activan entre uno y tres meses antes del pico. Y porque fijar un solo horizonte principal evita hacer muchas comparaciones y quedarse con la que salga mejor. Los horizontes de uno y tres meses se reportan como secundarios.",
     "Y la regla para todos los predictores es la misma: solo entra lo que estaba publicado antes del día 1 del mes t.",
@@ -395,13 +395,13 @@ table(s, 0.89, 1.45, [1.05, 3.1, 5.0, 2.4], [
     size=11.5, row_h=0.6)
 y0 = card(s, 0.89, 4.75, 11.55, 1.6, head="Cómo se fijaron")
 dot_items(s, 1.14, y0, 11.1, [
-    ("Ajustadas solo en V1", "y congeladas el 5 de octubre de 2026, con su código y la huella digital de sus resultados.", 0.3),
+    ("Ajustadas solo en V1", "y congeladas antes de construir los predictores, con su código y la huella digital de sus resultados.", 0.3),
     ("Comparador por métrica:", "en V1, B3 empata con B2 en error, pero B2 anticipa mejor los picos; se usa la más exigente en cada caso.", 0.3)], size=12)
 notes(s, [
     "[20:00 – 21:30]",
     "La tercera parte son las referencias, el listón que los modelos con predictores tienen que superar. Las llamo B0 a B3.",
     "B0 es la persistencia: repite el último valor conocido del distrito. B1 es la media estacional: la media del mismo mes del año en los años anteriores. B2 es la media histórica del distrito. Y B3 es un modelo lineal sobre el logaritmo del desplazamiento que usa el distrito, el mes del año y los valores recientes del propio desplazamiento. Es decir, B3 resume todo lo que se puede predecir solo con la historia.",
-    "Las cuatro se ajustaron únicamente en el periodo de desarrollo y quedaron congeladas el 5 de octubre de 2026, con su código y la huella digital de sus resultados.",
+    "Las cuatro se ajustaron únicamente en el periodo de desarrollo y quedaron congeladas antes de construir los predictores, con su código y la huella digital de sus resultados.",
     "Un detalle importante: en el periodo de desarrollo, B3 y B2 empatan en el error, pero la media del distrito, B2, anticipa mejor los picos. Por eso decidí usar en cada métrica la referencia más exigente: B3 para el error y B2 para los picos. Esto sube el listón, y lo fijé antes de mirar el periodo de prueba.",
 ])
 
@@ -432,7 +432,7 @@ notes(s, [
 ])
 
 # ---------------- what the references taught
-s = content("Lo que enseñaron las referencias en octubre")
+s = content("Lo que enseñaron las referencias")
 stats = [("1 %", "de las celdas distrito-mes reúne el 44 % de las personas desplazadas"),
          ("5 %", "de las celdas reúne el 72 %"),
          ("41", "meses con cinco o más distritos en pico a la vez: los picos son comunes, no aislados")]
@@ -453,7 +453,7 @@ text(s, 7.03, y0, 5.2, 2.3, [
     {"t": "Es lo esperable: con solo la historia no se puede anticipar un pico causado por un shock. Ese es el hueco que deben llenar los predictores.", "bullet": True, "size": 12, "bold": True}], line=1.0)
 notes(s, [
     "[23:30 – 25:00]",
-    "Antes de cerrar esta decisión, les cuento qué aprendí al ajustar las referencias en octubre, porque explica dos cambios del diseño.",
+    "Antes de cerrar esta decisión, les cuento qué aprendí al ajustar las referencias, porque explica dos cambios del diseño.",
     "Primero, el desplazamiento está muy concentrado: el uno por ciento de las combinaciones de distrito y mes reúne el 44 % de todas las personas desplazadas, y el cinco por ciento reúne el 72 %. Y los picos no son aislados: hay 41 meses con cinco o más distritos en pico a la vez. Es un flujo de fondo con picos provocados por shocks comunes.",
     "Eso llevó a dos cambios. Todos los modelos, referencias incluidas, producen una distribución completa y no solo un número, con la misma forma: una distribución t de Student sobre el logaritmo. Así, si un modelo mejora, la mejora viene de la información y no de una calibración distinta. Y B3 pasó de ser una binomial negativa a un modelo lineal sobre el logaritmo, porque la binomial negativa no se ajustaba a estas colas. También descarté modelos de regímenes ocultos: con unos setenta meses por distrito no se pueden estimar.",
     "A la derecha, lo que las referencias no pueden hacer. Subestiman los meses altos: entre el 14 y el 18 % de las observaciones cae en el diez por ciento superior de lo previsto, cuando debería ser el diez por ciento. Y su intervalo del 80 % acierta entre el 72 y el 77 % de las veces.",
@@ -567,9 +567,9 @@ d = divider("03", "Datos y limpieza", "Lo que pidieron en la reunión anterior: 
 notes(d, ["[30:30]", "Paso al trabajo de desarrollo, empezando por lo que me pidieron: los datos."])
 
 s = content("D1 · Consolidar el código: qué significa")
-items = [("Un solo paquete", "Todo el procesamiento, que en octubre estaba en scripts sueltos, vive en un paquete de Python documentado."),
+items = [("Un solo paquete", "Todo el procesamiento, que estaba repartido en scripts sueltos, vive en un paquete de Python documentado."),
          ("32 pruebas automáticas", "Comprueban la regla de ceros, la ausencia de fuga de información y que los resultados no cambien sin aviso."),
-         ("Reproduce octubre", "El paquete reproduce exactamente la variable respuesta y las referencias B0–B3 congeladas."),
+         ("Reproduce lo anterior", "El paquete reproduce exactamente la variable respuesta y las referencias B0–B3 congeladas."),
          ("Huella digital de cada archivo", "110 archivos originales con su código SHA-256: si un dato cambia, se detecta."),
          ("Diccionarios de datos", "Cada tabla tiene la definición, unidad y fuente de cada columna.")]
 for i, (a, b) in enumerate(items):
@@ -582,9 +582,9 @@ siglas(s, "D1, primer paso del desarrollo; B0–B3, referencias; SHA-256, algori
 notes(s, [
     "[30:30 – 32:00]",
     "El primer paso, D1, fue consolidar el código. Les explico qué significa, porque es la base de la limpieza.",
-    "En octubre, el procesamiento estaba repartido en scripts sueltos. Ahora vive en un solo paquete de Python, documentado línea por línea.",
+    "Antes, el procesamiento estaba repartido en scripts sueltos. Ahora vive en un solo paquete de Python, documentado línea por línea.",
     "El paquete tiene 32 pruebas automáticas. Comprueban, por ejemplo, que la regla de ceros se aplica bien, que ningún predictor usa información del futuro y que los resultados no cambian sin que yo lo sepa.",
-    "La prueba más importante es que el paquete reproduce exactamente la variable respuesta y las referencias de octubre. Es decir, la consolidación no cambió nada de lo ya hecho.",
+    "La prueba más importante es que el paquete reproduce exactamente la variable respuesta y las referencias congeladas. Es decir, la consolidación no cambió nada de lo ya hecho.",
     "Además, cada archivo de datos original tiene una huella digital, un código que se calcula a partir de su contenido con el algoritmo SHA-256, siglas de Secure Hash Algorithm de 256 bits. Son 110 archivos. Si alguien modifica un dato, aunque sea un número, la huella cambia y se detecta.",
     "Y cada tabla tiene su diccionario de datos, con la definición, la unidad y la fuente de cada columna.",
 ])
@@ -610,7 +610,7 @@ notes(s, [
 
 s = content("Problema 1 · La extracción de conflicto duplicaba eventos")
 stats = [("75.445", "filas en la extracción de ACLED de abril de 2026"), ("39.583", "eventos únicos de Somalia en esa extracción"),
-         ("74.699", "eventos contados en la tabla de conflicto de octubre"), ("39.172", "eventos realmente distintos en esa tabla")]
+         ("74.699", "eventos contados en la tabla de conflicto anterior"), ("39.172", "eventos realmente distintos en esa tabla")]
 for i, (v, l) in enumerate(stats):
     x = 0.89 + i * 2.93
     rect(s, x, 1.45, 2.75, 1.9, fill=WHITE, radius=0.04)
@@ -618,9 +618,9 @@ for i, (v, l) in enumerate(stats):
     text(s, x + 0.18, 2.3, 2.4, 1.0, [{"t": l, "size": 11.5, "color": DARK}], line=1.0)
 y0 = card(s, 0.89, 3.55, 5.64, 2.8, head="Efecto y corrección")
 text(s, 1.12, y0, 5.2, 2.1, [
-    {"t": "La tabla de octubre contaba eventos y víctimas casi dos veces.", "bullet": True, "size": 12},
+    {"t": "La tabla anterior contaba eventos y víctimas casi dos veces.", "bullet": True, "size": 12},
     {"t": "No afectó a ningún resultado: aún no se había usado en modelos.", "bullet": True, "size": 12},
-    {"t": "Se eliminan duplicados por identificador de evento, con una prueba automática, y se reconstruye con la extracción del 9 de diciembre.", "bullet": True, "size": 12}], line=1.05)
+    {"t": "Se eliminan duplicados por identificador de evento, con una prueba automática, y se reconstruye con la extracción de diciembre de 2026.", "bullet": True, "size": 12}], line=1.05)
 y0 = card(s, 6.8, 3.55, 5.64, 2.8, head="Revisión de abril a diciembre")
 text(s, 7.03, y0, 5.2, 2.1, [
     {"t": "Sobre los mismos eventos (2015 a marzo de 2026): 18 eliminados, 8 añadidos, 3 con otras víctimas, 17 con otro tipo y 79 con otro distrito.", "bullet": True, "size": 12},
@@ -629,8 +629,8 @@ siglas(s, "ACLED, Armed Conflict Location & Event Data.")
 notes(s, [
     "[33:30 – 35:00]",
     "Paso a los problemas que encontré. El más importante fue en los datos de conflicto de ACLED, Armed Conflict Location and Event Data.",
-    "La extracción que descargué en abril de 2026 tenía 75.445 filas, pero solo 39.583 eventos únicos de Somalia: repetía la mayoría. Y la tabla de conflicto que construí en octubre con esa extracción contaba 74.699 eventos, cuando en realidad eran 39.172. Es decir, eventos y víctimas estaban contados casi dos veces.",
-    "No afectó a ningún resultado, porque todavía no la había usado en modelos. Pero lo habría hecho. Ahora el paquete elimina los duplicados usando el identificador de cada evento, hay una prueba automática que lo vigila y la tabla se reconstruyó con una extracción nueva, del 9 de diciembre.",
+    "La extracción que descargué en abril de 2026 tenía 75.445 filas, pero solo 39.583 eventos únicos de Somalia: repetía la mayoría. Y la tabla de conflicto que había construido con esa extracción contaba 74.699 eventos, cuando en realidad eran 39.172. Es decir, eventos y víctimas estaban contados casi dos veces.",
+    "No afectó a ningún resultado, porque todavía no la había usado en modelos. Pero lo habría hecho. Ahora el paquete elimina los duplicados usando el identificador de cada evento, hay una prueba automática que lo vigila y la tabla se reconstruyó con una extracción nueva, de diciembre de 2026.",
     "Comparar las dos extracciones dio además un resultado útil. Sobre los mismos eventos, de 2015 a marzo de 2026, entre abril y diciembre se eliminaron 18, se añadieron 8, cambiaron las víctimas de 3, el tipo de 17 y el distrito de 79. A escala de distrito y mes, esos cambios de distrito importan. Por eso reportaré el aporte del conflicto como una cota optimista: el modelo ve una versión mejor de la que existía en tiempo real.",
 ])
 
@@ -657,7 +657,7 @@ notes(s, [
 s = content("Lo que la limpieza enseña sobre la medición")
 y0 = card(s, 0.89, 1.45, 5.64, 4.9, head="Útil para el artículo de medición (P1)")
 text(s, 1.12, y0, 5.2, 4.2, [
-    {"t": "Dos descargas de la red de ACNUR (3 de octubre y 9 de diciembre): solo cambian tres meses recientes, en un 1 % o menos.", "bullet": True, "size": 12},
+    {"t": "Dos descargas de la red de ACNUR (octubre y diciembre de 2026): solo cambian tres meses recientes, en un 1 % o menos.", "bullet": True, "size": 12},
     {"t": "La latencia de dos meses se confirma en ambas descargas.", "bullet": True, "size": 12},
     {"t": "Los datos de conflicto se revisan durante años: el mismo evento puede cambiar de distrito.", "bullet": True, "size": 12},
     {"t": "Los datos de lluvia también se reprocesan: 396 de 548 archivos se rehicieron más de un año después (revisión menor).", "bullet": True, "size": 12}], line=1.05)
@@ -670,7 +670,7 @@ siglas(s, "P1, primer artículo (medición); ACNUR, Alto Comisionado de las Naci
 notes(s, [
     "[36:30 – 38:00]",
     "La limpieza dejó además resultados útiles y limitaciones que hay que declarar.",
-    "Para el artículo de medición, que llamo P1: comparé dos descargas de la red de ACNUR, del 3 de octubre y del 9 de diciembre. Solo cambian tres meses recientes, y en un uno por ciento o menos. Las revisiones son pequeñas, y la latencia de dos meses se confirma en ambas. Los datos de conflicto, en cambio, se revisan durante años: un mismo evento puede cambiar de distrito. Y los de lluvia también se reprocesan, aunque la revisión es menor: 396 de 548 archivos se rehicieron más de un año después.",
+    "Para el artículo de medición, que llamo P1: comparé dos descargas de la red de ACNUR, de octubre y de diciembre de 2026. Solo cambian tres meses recientes, y en un uno por ciento o menos. Las revisiones son pequeñas, y la latencia de dos meses se confirma en ambas. Los datos de conflicto, en cambio, se revisan durante años: un mismo evento puede cambiar de distrito. Y los de lluvia también se reprocesan, aunque la revisión es menor: 396 de 548 archivos se rehicieron más de un año después.",
     "Y tres limitaciones. En precios, solo la mitad de los distritos tiene un mercado propio; entre el 53 y el 71 % de los valores son medianas de la región, así que la señal de precios es sobre todo regional. En inseguridad alimentaria, faltan los informes de FEWS NET de febrero y junio de 2025, por la interrupción del servicio, y la antigüedad media del último informe sube a siete meses y medio ese año; la incluyo como una variable propia. Y la temperatura está casi una desviación típica por encima de la normal de 1981 a 2017, así que en los modelos actuará en parte como una tendencia; lo tendré en cuenta al interpretar.",
 ])
 
@@ -703,7 +703,7 @@ notes(s, [
 s = content("Hasta qué mes entra cada fuente el día 1 del mes t")
 table(s, 0.89, 1.45, [3.4, 2.3, 5.85], [
     ["Información", "Último mes que entra", "Evidencia"],
-    ["Historia del desplazamiento", "t−2", "Dos descargas de la red de ACNUR, el 3 de octubre y el 9 de diciembre"],
+    ["Historia del desplazamiento", "t−2", "Dos descargas de la red de ACNUR, de octubre y de diciembre de 2026"],
     ["Lluvia, temperatura, humedad, vegetación", "t−2", "Publicación medida: entre 9 y 26 días después de fin de mes"],
     ["Conflicto (ACLED)", "t−1", "Decisión ADR-0003; versión única revisada, interpretada como cota optimista"],
     ["Índices de El Niño y del dipolo", "t−2", "Los de septiembre a noviembre y de noviembre se publicaron el 3 de diciembre"],
@@ -725,7 +725,7 @@ notes(s, [
 s = content("Tres controles automáticos")
 ctrl = [("1 · Corte por fuente", "Ninguna fila de las nueve fuentes usa un mes posterior a su corte.", "0 violaciones"),
         ("2 · Prueba de truncamiento", "Se borran todos los datos posteriores a un origen y se reconstruye esa fila. Probado en junio de 2021 (desarrollo) y marzo de 2025 (prueba).", "Fila idéntica"),
-        ("3 · Concordancia con las referencias", "Las variables de historia coinciden exactamente con las de B0–B3 congeladas en octubre.", "Coincidencia exacta")]
+        ("3 · Concordancia con las referencias", "Las variables de historia coinciden exactamente con las de las referencias B0–B3 congeladas.", "Coincidencia exacta")]
 for i, (h, b, r) in enumerate(ctrl):
     x = 0.89 + i * 3.93
     y0 = card(s, x, 1.45, 3.69, 4.3, head=h)
@@ -738,7 +738,7 @@ notes(s, [
     "Para asegurar que no hay fuga de información hice tres controles, que ahora son pruebas automáticas.",
     "El primero comprueba que ninguna fila de las nueve fuentes de datos usa un mes posterior a su corte. Resultado: cero violaciones.",
     "El segundo es el más exigente. Tomo un mes de origen, borro todos los datos posteriores a ese día y reconstruyo la fila desde cero. Si la fila sale distinta, significa que estaba usando información del futuro. Lo probé con un origen del periodo de desarrollo, junio de 2021, y uno del periodo de prueba, marzo de 2025. En los dos casos la fila sale idéntica.",
-    "El tercero comprueba que las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas en octubre. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.",
+    "El tercero comprueba que las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas antes de construir los predictores. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.",
 ])
 
 # =====================================================================================================  05 PRE-REGISTRATION

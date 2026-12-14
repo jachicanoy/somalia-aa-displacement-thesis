@@ -5,15 +5,15 @@ toc-title: "Índice"
 
 # Propósito de este informe {.unnumbered}
 
-Este informe resume el trabajo hecho en la tesis desde el seguimiento de octubre de 2026. En aquella reunión, la dirección indicó dejar la fase de diseño y concentrarse en el desarrollo, empezando por la limpieza de los datos. El informe explica qué se hizo con esa indicación, qué se encontró, qué cambió y qué decisiones se solicitan.
+Este informe resume el trabajo hecho en la tesis desde el último seguimiento. En aquella reunión, la dirección indicó dejar la fase de diseño y concentrarse en el desarrollo, empezando por la limpieza de los datos. El informe explica qué se hizo con esa indicación, qué se encontró, qué cambió y qué decisiones se solicitan.
 
 Cada afirmación remite a una evidencia verificable en el repositorio del proyecto: un documento, un resultado numérico, una prueba automática o un cambio fechado. Acompaña a la presentación de la reunión del 10 de diciembre de 2026.
 
 # 1. Resumen
 
 - **Los datos están limpios, actualizados y documentados.** Todas las fuentes llegan ahora hasta octubre o noviembre de 2026. Cada archivo original tiene fecha de acceso, licencia y huella digital (hash), y cada tabla tiene su diccionario de datos.
-- **La limpieza encontró y corrigió errores reales.** El más importante: la extracción de ACLED de abril repetía la mayoría de los eventos de Somalia, y la tabla de conflicto de octubre los contaba casi dos veces. No afectaba a ningún resultado, porque aún no se había usado en modelos.
-- **El código está consolidado en un paquete con 32 pruebas automáticas.** El paquete reproduce exactamente los resultados de octubre: la variable respuesta y las referencias no cambian.
+- **La limpieza encontró y corrigió errores reales.** El más importante: la extracción de ACLED de abril repetía la mayoría de los eventos de Somalia, y la tabla de conflicto anterior los contaba casi dos veces. No afectaba a ningún resultado, porque aún no se había usado en modelos.
+- **El código está consolidado en un paquete con 32 pruebas automáticas.** El paquete reproduce exactamente los resultados previos: la variable respuesta y las referencias no cambian.
 - **La matriz de predictores está construida sin fugas de información.** Tiene 76 distritos, 108 meses de origen y 58 predictores. Ninguna variable usa información posterior al momento de predecir, y eso se comprueba de forma automática.
 - **El pre-registro está completo y listo para congelar.** Fija hipótesis, modelos, regla de selección, métricas, análisis de sensibilidad e interpretación de cada resultado posible, incluido el nulo.
 - **Todavía no se ha relacionado ningún predictor con el desplazamiento.** Eso empieza después de congelar el pre-registro, para lo que se solicita el visto bueno de la dirección.
@@ -24,18 +24,18 @@ Cada afirmación remite a una evidencia verificable en el repositorio del proyec
 
 | Indicación (octubre de 2026) | Respuesta |
 |---|---|
-| Pasar del diseño al desarrollo | Plan de desarrollo en seis pasos (D1–D6) con criterios de cierre; D1–D4 completados el 8 y 9 de diciembre |
+| Pasar del diseño al desarrollo | Plan de desarrollo en seis pasos (D1–D6) con criterios de cierre; D1–D4 completados |
 | Priorizar la limpieza de datos | Código consolidado y probado (D1); fuentes actualizadas, verificadas y corregidas (D2) |
 | Concentrarse en una línea | La capacidad predictiva a un mes vista frente a referencias congeladas; el resto (P1, V3) avanza en paralelo sin desviar el núcleo |
 
 # 3. Trabajo realizado
 
-: Tabla 2. Trabajo realizado el 8 y 9 de diciembre de 2026.
+: Tabla 2. Trabajo realizado en la fase de desarrollo.
 
 | Paso | Trabajo | Producto |
 |---|---|---|
-| Estado del arte | Clasificación de la carpeta de bibliografía (43 archivos) y búsqueda de literatura de 2025–2026 | Síntesis y tabla de posicionamiento; 17 referencias nuevas verificadas y 11 pendientes |
-| D1 | Consolidación del código en un paquete de Python con pruebas automáticas | Paquete `somdisp`, manifiesto de datos originales y diccionarios de datos |
+| Estado del arte | Clasificación de la carpeta de bibliografía (43 archivos) y búsqueda de literatura de 2025–2026 | Síntesis y tabla de posicionamiento; 17 referencias nuevas verificadas y 11 pendientes (anexo F) |
+| D1 | Consolidación del código en un paquete de Python con pruebas automáticas | Paquete de Python propio, manifiesto de datos originales y diccionarios de datos |
 | D2 | Actualización y verificación de predictores: clima, índices oceánicos, conflicto, vulnerabilidad, población y medios de vida | Tablas por distrito y mes con su fecha de disponibilidad |
 | D3 | Matriz de diseño con la información disponible en cada mes de origen | Matriz de 8.208 filas y 58 predictores, con controles de fuga de información |
 | D4 | Pre-registro completo de la evaluación predictiva | Documento listo para congelar |
@@ -44,7 +44,7 @@ Cada afirmación remite a una evidencia verificable en el repositorio del proyec
 
 ## 4.1 Estado del arte: trabajos cercanos y hueco de la tesis
 
-La revisión identificó siete trabajos muy cercanos. Ninguno combina los elementos que definen esta tesis.
+La revisión identificó siete trabajos muy cercanos. Ninguno combina los elementos que definen esta tesis. La revisión completa, con la clasificación de la bibliografía y el estado de verificación de las referencias, está en el anexo F.
 
 : Tabla 3. Trabajos más próximos y lo que no hacen.
 
@@ -83,7 +83,7 @@ El manifiesto de datos originales registra 110 archivos con su huella digital. C
 
 | Problema | Efecto | Corrección |
 |---|---|---|
-| La extracción de ACLED de abril repetía filas (75.445 filas para 39.583 eventos de Somalia) | La tabla de conflicto de octubre contaba eventos y víctimas casi dos veces (74.699 eventos frente a 39.172 únicos) | Eliminación de duplicados por identificador de evento, con prueba automática; reconstrucción con la extracción del 9 de diciembre |
+| La extracción de ACLED de abril repetía filas (75.445 filas para 39.583 eventos de Somalia) | La tabla de conflicto anterior contaba eventos y víctimas casi dos veces (74.699 eventos frente a 39.172 únicos) | Eliminación de duplicados por identificador de evento, con prueba automática; reconstrucción con una extracción posterior |
 | Los precios del WFP en HDX terminan en noviembre de 2021, aunque la ficha indica una actualización reciente | No cubren el periodo de prueba | Precios de mercado de FSNAU desde la API pública de FEWS NET (39 mercados, 2002–2026) |
 | El IPC oficial en HDX empieza en 2021 | No cubre la mitad del periodo de desarrollo | Clasificación compatible con IPC de FEWS NET como serie única 2016–2026; IPC oficial como análisis de sensibilidad |
 | La serie DMI de NOAA PSL se detuvo en mayo de 2026 | No cubre la réplica prospectiva | DMI recalculado entero con ERSSTv5, sin empalmar fuentes (r = 0,82 con la serie anterior) |
@@ -92,8 +92,8 @@ El manifiesto de datos originales registra 110 archivos con su huella digital. C
 
 **Otros resultados útiles para el artículo de medición (P1):**
 
-- Entre las exportaciones del PSMN del 3 de octubre y del 9 de diciembre solo cambian tres meses recientes, y en menos del 1 %. La latencia de dos meses se confirma.
-- Entre las extracciones de ACLED de abril y diciembre (eventos de 2015 a marzo de 2026), se eliminaron 18 eventos, se añadieron 8, cambiaron las víctimas de 3 y el distrito de 79. A escala distrito-mes, esos cambios de distrito importan: el aporte del conflicto se seguirá tratando como cota optimista.
+- Entre la exportación congelada del PSMN y una exportación posterior solo cambian tres meses recientes, y en menos del 1 %. La latencia de dos meses se confirma.
+- Entre la extracción de ACLED de abril y una extracción posterior (eventos de 2015 a marzo de 2026), se eliminaron 18 eventos, se añadieron 8, cambiaron las víctimas de 3 y el distrito de 79. A escala distrito-mes, esos cambios de distrito importan: el aporte del conflicto se seguirá tratando como cota optimista.
 
 **Limitaciones que se declaran:**
 
@@ -108,7 +108,7 @@ La matriz tiene una fila por distrito y mes de origen: 76 distritos y 108 oríge
 
 | Información | Corte | Evidencia |
 |---|---|---|
-| Historia del desplazamiento | t−2 | Exportaciones del PSMN del 3 de octubre y del 9 de diciembre |
+| Historia del desplazamiento | t−2 | Exportaciones sucesivas del PSMN |
 | CHIRPS, ERA5-Land y NDVI | t−2 | Publicación medida: entre 9 y 26 días después de fin de mes |
 | ACLED | t−1 | ADR-0003; versión única revisada, interpretada como cota optimista |
 | ONI y DMI | t−2 | ONI de septiembre–noviembre y ERSSTv5 de noviembre, publicados el 3 de diciembre |
@@ -119,11 +119,11 @@ La matriz tiene una fila por distrito y mes de origen: 76 distritos y 108 oríge
 
 1. **Corte por fuente:** ninguna fila de las nueve fuentes usa un mes posterior al permitido.
 2. **Invariancia por truncamiento:** al borrar todos los datos posteriores a un origen de desarrollo (junio de 2021) y a uno de prueba (marzo de 2025), la fila de ese origen sale idéntica.
-3. **Concordancia con las referencias:** las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas en octubre. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.
+3. **Concordancia con las referencias:** las variables de historia del desplazamiento coinciden exactamente con las de las referencias congeladas antes de construir los predictores. Así, cualquier mejora frente a ellas vendrá de la información nueva y no de una definición distinta.
 
 ## 4.5 Pre-registro
 
-El pre-registro (`docs/06_PREREGISTRATION.md`, versión 0.9) está completo y se propone congelarlo justo después de la reunión. Fija:
+El pre-registro (anexo A, versión 0.9) está completo y se propone congelarlo justo después de la reunión. Fija:
 
 - **Hipótesis.** H1: el modelo elegido supera a la referencia B3 en error absoluto en escala logarítmica, a un mes vista, en el periodo de prueba 2024–2026. H2, solo si H1 se cumple: supera a la referencia B2 en la puntuación de Brier del evento pico.
 - **Modelos.** M1 lineal, M2 jerárquico (pendientes de clima y conflicto por sistema de vida) y M3 de árboles potenciados (LightGBM), todos con la misma capa de distribución predictiva que las referencias.
@@ -141,7 +141,7 @@ El pre-registro (`docs/06_PREREGISTRATION.md`, versión 0.9) está completo y se
 
 # 5. Cambios respecto al plan y su justificación
 
-: Tabla 7. Cambios desde octubre.
+: Tabla 7. Cambios respecto al plan inicial.
 
 | Cambio | Motivo | Evidencia |
 |---|---|---|
@@ -149,7 +149,7 @@ El pre-registro (`docs/06_PREREGISTRATION.md`, versión 0.9) está completo y se
 | Clasificación de FEWS NET en lugar del IPC oficial | El IPC oficial en HDX empieza en 2021; se mantiene un solo instrumento | ADR-0004, nota de implementación 2 |
 | Tabla de conflicto reconstruida | Duplicados en la extracción de abril | ADR-0004, nota de implementación 4 |
 | DMI calculado con ERSSTv5 | La fuente anterior se detuvo en mayo de 2026 | ADR-0004, nota de implementación 6 |
-| Climatologías fijas anteriores a 2018 | Evitar que datos del periodo de estudio entren en la normalización | ADR-0004 y documento 16 |
+| Climatologías fijas anteriores a 2018 | Evitar que datos del periodo de estudio entren en la normalización | ADR-0004 (anexo E) |
 
 Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementación que concretan las fuentes ya previstas.
 
@@ -158,7 +158,7 @@ Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementaci
 1. **Decisiones antes que resultados.** Todas las decisiones de datos y de construcción se tomaron sin relacionar ningún predictor con la variable respuesta.
 2. **Historial fechado.** Cada paso está en un commit del repositorio, con su descripción.
 3. **Huellas digitales.** Cada archivo original tiene su hash en el manifiesto.
-4. **Pruebas automáticas.** Las 32 pruebas comprueban la regla de ceros y faltantes, la ausencia de fuga de información y la reproducción exacta de los resultados de octubre.
+4. **Pruebas automáticas.** Las 32 pruebas comprueban la regla de ceros y faltantes, la ausencia de fuga de información y la reproducción exacta de los resultados previos.
 5. **Errores documentados.** Los problemas de datos encontrados se registran con su efecto y su corrección, no se corrigen en silencio.
 
 # 7. Estado por objetivo específico
@@ -208,42 +208,20 @@ Ninguno de estos cambios modifica los ADR-0001 a 0004. Son notas de implementaci
 
 # 11. Decisiones que se solicitan a la dirección
 
-1. **Visto bueno a los ADR-0001 a 0004:** variable respuesta; regla de ceros y conjunto de 52 distritos; tarea predictiva, validación y métricas; modelos y predictores.
-2. **Visto bueno al pre-registro**, en particular a la regla de selección, a la prueba jerárquica y a las cuatro decisiones de construcción del apartado 4.5.
+1. **Visto bueno a los ADR-0001 a 0004 (anexos B a E):** variable respuesta; regla de ceros y conjunto de 52 distritos; tarea predictiva, validación y métricas; modelos y predictores.
+2. **Visto bueno al pre-registro (anexo A)**, en particular a la regla de selección, a la prueba jerárquica y a las cuatro decisiones de construcción del apartado 4.5.
 
-# Anexo. Documentos para revisión, datos y código {.unnumbered}
+# Anexos {.unnumbered}
 
-Los documentos de gobierno del proyecto se entregan en Word en la carpeta `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12`. Cada archivo indica en su primera página la ruta de su fuente en Markdown y el commit del repositorio del que procede. Los datos no se versionan en git; se indica su ruta en el equipo del doctorando.
+Este informe se acompaña de seis anexos, cada uno en un documento Word independiente. Los anexos A a E contienen el detalle de las decisiones de diseño y del protocolo de evaluación cuyo visto bueno se solicita en el apartado 11; el anexo F, la revisión del estado del arte.
 
-: Tabla A1. Documentos para revisión (Word), por orden de prioridad.
+: Tabla A1. Anexos del informe.
 
-| Documento | Archivo |
-|---|---|
-| Pre-registro (D4) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\06_PREREGISTRATION.docx` |
-| ADR-0001 · Variable respuesta | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0001-variable-respuesta.docx` |
-| ADR-0002 · Regla de ceros y distritos | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0002-cobertura-ceros-distritos.docx` |
-| ADR-0003 · Horizonte, validación y métricas | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0003-horizonte-validacion.docx` |
-| ADR-0004 · Modelos y predictores (notas 2–6) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\ADR-0004-modelos-predictores.docx` |
-| Guion de la reunión del 10 de diciembre | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\17_REUNION_DIRECCION_2026-12-10.docx` |
-| Estado del arte y bibliografía clasificada | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\13_ESTADO_ARTE_2026-12.docx` |
-| Matriz de diseño (D3) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\16_D3_MATRIZ_DISENO.docx` |
-| Consolidación del código (D1) | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\14_D1_CONSOLIDACION_PIPELINE.docx` |
-| Registro de fuentes verificadas | `C:\ULoyola_PhD_Thesis\thesis\word\revision_direccion_2026-12\02_VERIFIED_SOURCES.docx` |
-
-: Tabla A2. Datos, código y otros productos.
-
-| Producto | Ruta |
-|---|---|
-| Matriz de diseño (76 distritos × 108 orígenes, 58 predictores) | `C:\ULoyola_PhD_Thesis\data\processed\design_matrix_asof.csv` |
-| Predictores por distrito y mes (tablas intermedias) | `C:\ULoyola_PhD_Thesis\data\interim\predictors\` |
-| Datos originales descargados (solo lectura) | `C:\ULoyola_PhD_Thesis\data\raw\` |
-| Huellas digitales de los 110 archivos originales | `C:\ULoyola_PhD_Thesis\data\MANIFEST.sha256` |
-| Diccionarios de datos | `C:\ULoyola_PhD_Thesis\data\dictionaries\` |
-| Parámetros del proyecto (semilla, rezagos, climatologías) | `C:\ULoyola_PhD_Thesis\config\config.yaml` |
-| Código del paquete | `C:\ULoyola_PhD_Thesis\src\somdisp\` |
-| Scripts de construcción D1–D3 | `C:\ULoyola_PhD_Thesis\scripts\pipeline\` |
-| Pruebas automáticas (32) | `C:\ULoyola_PhD_Thesis\tests\` |
-| Guía de descargas manuales | `C:\ULoyola_PhD_Thesis\docs\15_DESCARGAS_MANUALES.md` |
-| Estado del proyecto | `C:\ULoyola_PhD_Thesis\docs\01_STATUS.md` |
-| Presentación de la reunión | `C:\ULoyola_PhD_Thesis\thesis\presentaciones\Seguimiento_tesis_Achicanoy_2026-12-10.pptx` |
-| Este informe | `C:\ULoyola_PhD_Thesis\thesis\word\Avances_fase_desarrollo_2026-12.docx` |
+| Anexo | Documento | Contenido |
+|---|---------|---------------|
+| A | Pre-registro de la evaluación predictiva (versión 0.9) | Qué se ha visto antes de congelar, hipótesis, variable respuesta, periodos, predictores, modelos, regla de selección, métricas, sensibilidades e interpretación de cada resultado posible |
+| B | ADR-0001 · Variable respuesta | Qué se predice, opciones consideradas y descartadas, reglas de limpieza |
+| C | ADR-0002 · Regla de cero o faltante, distritos y resolución temporal | Exposición de detección, reglas R0–R2, conjuntos de distritos S1–S3 y resolución mensual |
+| D | ADR-0003 · Momento de predicción, horizontes, validación, referencias y métricas | Latencia, horizonte principal, periodos V1–V3, referencias B0–B3, métricas y prueba jerárquica, con sus enmiendas |
+| E | ADR-0004 · Predictores, disponibilidad temporal y modelos | Grupos de predictores F1–F4, reglas de disponibilidad, escalera de modelos M1–M3 y notas de implementación |
+| F | Estado del arte y posicionamiento de la tesis | Clasificación de la bibliografía, literatura adicional, trabajos más próximos y hueco de la tesis, implicaciones para el desarrollo y estado de verificación de las referencias |
